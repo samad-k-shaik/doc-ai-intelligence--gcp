@@ -1,7 +1,3196 @@
 {
   "fileName": "TRN-CAP-0001.pdf",
-  "sizeBytes": 0,
+  "sizeBytes": 759012,
   "pageCount": 3,
   "pdfPath": "samples/TRN-CAP-0001.pdf",
-  "subDocuments": []
+  "subDocuments": [
+    {
+      "id": "inv",
+      "type": "tax_invoice",
+      "label": "Tax Invoice",
+      "pages": [
+        1
+      ],
+      "classifierConfidence": 0.97,
+      "confidence": 0.9304,
+      "fields": [
+        {
+          "id": "inv.invoice_number",
+          "key": "invoice_number",
+          "label": "Invoice No.",
+          "section": "Invoice details",
+          "value": "CAP/2025-26/0727",
+          "normalizedValue": null,
+          "confidence": 0.93,
+          "page": 1,
+          "box": {
+            "x": 0.22343,
+            "y": 0.17044,
+            "width": 0.11075,
+            "height": 0.00985
+          },
+          "corrected": false,
+          "originalValue": null
+        },
+        {
+          "id": "inv.invoice_date",
+          "key": "invoice_date",
+          "label": "Invoice Date",
+          "section": "Invoice details",
+          "value": "20-Jan-2026",
+          "normalizedValue": "2026-01-20",
+          "confidence": 0.92,
+          "page": 1,
+          "box": {
+            "x": 0.22343,
+            "y": 0.18559,
+            "width": 0.07281,
+            "height": 0.00985
+          },
+          "corrected": false,
+          "originalValue": null
+        },
+        {
+          "id": "inv.buyer_order_number",
+          "key": "buyer_order_number",
+          "label": "Buyer's Order No.",
+          "section": "Invoice details",
+          "value": "VSS/PO/261613",
+          "normalizedValue": null,
+          "confidence": 0.99,
+          "page": 1,
+          "box": {
+            "x": 0.22318,
+            "y": 0.2328,
+            "width": 0.09451,
+            "height": 0.00985
+          },
+          "corrected": false,
+          "originalValue": null
+        },
+        {
+          "id": "inv.order_date",
+          "key": "order_date",
+          "label": "Order Date",
+          "section": "Invoice details",
+          "value": "22-Dec-2025",
+          "normalizedValue": "2025-12-22",
+          "confidence": 0.92,
+          "page": 1,
+          "box": {
+            "x": 0.22343,
+            "y": 0.24884,
+            "width": 0.07356,
+            "height": 0.00985
+          },
+          "corrected": false,
+          "originalValue": null
+        },
+        {
+          "id": "inv.reverse_charge",
+          "key": "reverse_charge",
+          "label": "Reverse Charge",
+          "section": "Invoice details",
+          "value": "N",
+          "normalizedValue": null,
+          "confidence": 0.91,
+          "page": 1,
+          "box": {
+            "x": 0.22343,
+            "y": 0.20162,
+            "width": 0.01007,
+            "height": 0.00985
+          },
+          "corrected": false,
+          "originalValue": null
+        },
+        {
+          "id": "inv.place_of_supply",
+          "key": "place_of_supply",
+          "label": "Place of Supply",
+          "section": "Invoice details",
+          "value": "Karnataka (29)",
+          "normalizedValue": null,
+          "confidence": 0.97,
+          "page": 1,
+          "box": {
+            "x": 0.7189,
+            "y": 0.2328,
+            "width": 0.09178,
+            "height": 0.00985
+          },
+          "corrected": false,
+          "originalValue": null
+        },
+        {
+          "id": "inv.eway_bill_number",
+          "key": "eway_bill_number",
+          "label": "E-Way Bill No.",
+          "section": "Invoice details",
+          "value": "175693676751",
+          "normalizedValue": null,
+          "confidence": 0.95,
+          "page": 1,
+          "box": {
+            "x": 0.7189,
+            "y": 0.24884,
+            "width": 0.08365,
+            "height": 0.00985
+          },
+          "corrected": false,
+          "originalValue": null
+        },
+        {
+          "id": "inv.ack_number",
+          "key": "ack_number",
+          "label": "Ack No.",
+          "section": "Invoice details",
+          "value": "936911419088217",
+          "normalizedValue": null,
+          "confidence": 0.97,
+          "page": 1,
+          "box": {
+            "x": 0.09018,
+            "y": 0.15027,
+            "width": 0.08777,
+            "height": 0.00831
+          },
+          "corrected": false,
+          "originalValue": null
+        },
+        {
+          "id": "inv.transport_mode",
+          "key": "transport_mode",
+          "label": "Transport Mode",
+          "section": "Shipment",
+          "value": "Air",
+          "normalizedValue": null,
+          "confidence": 0.91,
+          "page": 1,
+          "box": {
+            "x": 0.71813,
+            "y": 0.17044,
+            "width": 0.02013,
+            "height": 0.00985
+          },
+          "corrected": false,
+          "originalValue": null
+        },
+        {
+          "id": "inv.flight_number",
+          "key": "flight_number",
+          "label": "Flight No.",
+          "section": "Shipment",
+          "value": "FK3184",
+          "normalizedValue": null,
+          "confidence": 0.95,
+          "page": 1,
+          "box": {
+            "x": 0.7189,
+            "y": 0.18559,
+            "width": 0.04725,
+            "height": 0.00985
+          },
+          "corrected": false,
+          "originalValue": null
+        },
+        {
+          "id": "inv.awb_number",
+          "key": "awb_number",
+          "label": "AWB / HAWB No.",
+          "section": "Shipment",
+          "value": "CAF/MAA/26/28641",
+          "normalizedValue": null,
+          "confidence": 0.99,
+          "page": 1,
+          "box": {
+            "x": 0.7189,
+            "y": 0.20162,
+            "width": 0.12237,
+            "height": 0.00985
+          },
+          "corrected": false,
+          "originalValue": null
+        },
+        {
+          "id": "inv.date_of_supply",
+          "key": "date_of_supply",
+          "label": "Date of Supply",
+          "section": "Shipment",
+          "value": "22-Jan-2026",
+          "normalizedValue": "2026-01-22",
+          "confidence": 0.89,
+          "page": 1,
+          "box": {
+            "x": 0.7189,
+            "y": 0.21766,
+            "width": 0.07281,
+            "height": 0.00985
+          },
+          "corrected": false,
+          "originalValue": null
+        },
+        {
+          "id": "inv.seller_name",
+          "key": "seller_name",
+          "label": "Seller",
+          "section": "Seller",
+          "value": "CELESTRA ASSEMBLY PRIVATE LIMITED",
+          "normalizedValue": null,
+          "confidence": 0.92,
+          "page": 1,
+          "box": {
+            "x": 0.17148,
+            "y": 0.06338,
+            "width": 0.6594,
+            "height": 0.02256
+          },
+          "corrected": false,
+          "originalValue": null
+        },
+        {
+          "id": "inv.seller_gstin",
+          "key": "seller_gstin",
+          "label": "Seller GSTIN",
+          "section": "Seller",
+          "value": "33AAHCC4821L1Z7",
+          "normalizedValue": null,
+          "confidence": 0.89,
+          "page": 1,
+          "box": {
+            "x": 0.1024,
+            "y": 0.0326,
+            "width": 0.13615,
+            "height": 0.01069
+          },
+          "corrected": false,
+          "originalValue": null
+        },
+        {
+          "id": "inv.seller_pan",
+          "key": "seller_pan",
+          "label": "Seller PAN",
+          "section": "Seller",
+          "value": "AAHCC4821L",
+          "normalizedValue": null,
+          "confidence": 0.93,
+          "page": 1,
+          "box": {
+            "x": 0.51937,
+            "y": 0.10072,
+            "width": 0.07804,
+            "height": 0.00902
+          },
+          "corrected": false,
+          "originalValue": null
+        },
+        {
+          "id": "inv.buyer_name",
+          "key": "buyer_name",
+          "label": "Buyer (billed to)",
+          "section": "Buyer",
+          "value": "Vayu Smart Systems Pvt. Ltd.",
+          "normalizedValue": null,
+          "confidence": 0.89,
+          "page": 1,
+          "box": {
+            "x": 0.05395,
+            "y": 0.28072,
+            "width": 0.18277,
+            "height": 0.01009
+          },
+          "corrected": false,
+          "originalValue": null
+        },
+        {
+          "id": "inv.buyer_address",
+          "key": "buyer_address",
+          "label": "Buyer address",
+          "section": "Buyer",
+          "value": "Plot 42, Electronic City Phase II Bengaluru, Karnataka 560100",
+          "normalizedValue": null,
+          "confidence": 0.95,
+          "page": 1,
+          "box": {
+            "x": 0.05395,
+            "y": 0.29408,
+            "width": 0.18485,
+            "height": 0.02346
+          },
+          "corrected": false,
+          "originalValue": null
+        },
+        {
+          "id": "inv.buyer_gstin",
+          "key": "buyer_gstin",
+          "label": "Buyer GSTIN",
+          "section": "Buyer",
+          "value": "29AAGCV5521K1Z3",
+          "normalizedValue": null,
+          "confidence": 0.99,
+          "page": 1,
+          "box": {
+            "x": 0.10354,
+            "y": 0.33417,
+            "width": 0.12695,
+            "height": 0.01009
+          },
+          "corrected": false,
+          "originalValue": null
+        },
+        {
+          "id": "inv.total_taxable_value",
+          "key": "total_taxable_value",
+          "label": "Total taxable value",
+          "section": "Totals",
+          "value": "1,01,82,848.50",
+          "normalizedValue": "10182848.50",
+          "confidence": 0.93,
+          "page": 1,
+          "box": {
+            "x": 0.8623,
+            "y": 0.66911,
+            "width": 0.08569,
+            "height": 0.01009
+          },
+          "corrected": false,
+          "originalValue": null
+        },
+        {
+          "id": "inv.igst_total",
+          "key": "igst_total",
+          "label": "IGST @ 18%",
+          "section": "Totals",
+          "value": "18,32,912.73",
+          "normalizedValue": "1832912.73",
+          "confidence": 0.94,
+          "page": 1,
+          "box": {
+            "x": 0.87302,
+            "y": 0.68871,
+            "width": 0.07498,
+            "height": 0.01009
+          },
+          "corrected": false,
+          "originalValue": null
+        },
+        {
+          "id": "inv.round_off",
+          "key": "round_off",
+          "label": "Round off",
+          "section": "Totals",
+          "value": "-0.23",
+          "normalizedValue": "-0.23",
+          "confidence": 0.92,
+          "page": 1,
+          "box": {
+            "x": 0.91824,
+            "y": 0.70742,
+            "width": 0.02975,
+            "height": 0.01009
+          },
+          "corrected": false,
+          "originalValue": null
+        },
+        {
+          "id": "inv.grand_total",
+          "key": "grand_total",
+          "label": "Grand total (INR)",
+          "section": "Totals",
+          "value": "Rs. 1,20,15,761.00",
+          "normalizedValue": "12015761.00",
+          "confidence": 0.94,
+          "page": 1,
+          "box": {
+            "x": 0.81367,
+            "y": 0.72604,
+            "width": 0.13433,
+            "height": 0.01247
+          },
+          "corrected": false,
+          "originalValue": null
+        },
+        {
+          "id": "inv.amount_in_words",
+          "key": "amount_in_words",
+          "label": "Amount in words",
+          "section": "Totals",
+          "value": "Rupees One Crore Twenty Lakh Fifteen Thousand Seven Hundred Sixty One Only",
+          "normalizedValue": null,
+          "confidence": 0.89,
+          "page": 1,
+          "box": {
+            "x": 0.05489,
+            "y": 0.68159,
+            "width": 0.50354,
+            "height": 0.01009
+          },
+          "corrected": false,
+          "originalValue": null
+        },
+        {
+          "id": "inv.bank_name",
+          "key": "bank_name",
+          "label": "Bank name",
+          "section": "Bank details",
+          "value": "Coromandel Mercantile Bank Ltd.",
+          "normalizedValue": null,
+          "confidence": 0.97,
+          "page": 1,
+          "box": {
+            "x": 0.13025,
+            "y": 0.77423,
+            "width": 0.19673,
+            "height": 0.01009
+          },
+          "corrected": false,
+          "originalValue": null
+        },
+        {
+          "id": "inv.account_number",
+          "key": "account_number",
+          "label": "Account no.",
+          "section": "Bank details",
+          "value": "50200071548263",
+          "normalizedValue": null,
+          "confidence": 0.95,
+          "page": 1,
+          "box": {
+            "x": 0.10765,
+            "y": 0.78848,
+            "width": 0.09998,
+            "height": 0.01009
+          },
+          "corrected": false,
+          "originalValue": null
+        },
+        {
+          "id": "inv.ifsc",
+          "key": "ifsc",
+          "label": "IFSC",
+          "section": "Bank details",
+          "value": "CMBL0000417",
+          "normalizedValue": null,
+          "confidence": 0.9,
+          "page": 1,
+          "box": {
+            "x": 0.0926,
+            "y": 0.80185,
+            "width": 0.09046,
+            "height": 0.01009
+          },
+          "corrected": false,
+          "originalValue": null
+        },
+        {
+          "id": "inv.swift",
+          "key": "swift",
+          "label": "SWIFT",
+          "section": "Bank details",
+          "value": "CMBLINBBMAA",
+          "normalizedValue": null,
+          "confidence": 0.97,
+          "page": 1,
+          "box": {
+            "x": 0.24345,
+            "y": 0.80185,
+            "width": 0.10793,
+            "height": 0.01009
+          },
+          "corrected": false,
+          "originalValue": null
+        },
+        {
+          "id": "inv.branch",
+          "key": "branch",
+          "label": "Branch",
+          "section": "Bank details",
+          "value": "Guindy Industrial Estate, Chennai",
+          "normalizedValue": null,
+          "confidence": 0.88,
+          "page": 1,
+          "box": {
+            "x": 0.10368,
+            "y": 0.8161,
+            "width": 0.19436,
+            "height": 0.01009
+          },
+          "corrected": false,
+          "originalValue": null
+        },
+        {
+          "id": "inv.payment_terms",
+          "key": "payment_terms",
+          "label": "Payment terms",
+          "section": "Terms",
+          "value": "45 days from date of invoice",
+          "normalizedValue": null,
+          "confidence": 0.97,
+          "page": 1,
+          "box": {
+            "x": 0.77977,
+            "y": 0.84385,
+            "width": 0.14255,
+            "height": 0.00878
+          },
+          "corrected": false,
+          "originalValue": null
+        },
+        {
+          "id": "inv.due_date",
+          "key": "due_date",
+          "label": "Due date",
+          "section": "Terms",
+          "value": "06-Mar-2026",
+          "normalizedValue": "2026-03-06",
+          "confidence": 0.95,
+          "page": 1,
+          "box": {
+            "x": 0.06931,
+            "y": 0.85632,
+            "width": 0.06603,
+            "height": 0.00878
+          },
+          "corrected": false,
+          "originalValue": null
+        }
+      ],
+      "tables": [
+        {
+          "id": "inv.items",
+          "label": "Line items",
+          "columns": [
+            {
+              "key": "description",
+              "label": "Description",
+              "align": "left"
+            },
+            {
+              "key": "part_number",
+              "label": "Part no.",
+              "align": "left"
+            },
+            {
+              "key": "hsn",
+              "label": "HSN",
+              "align": "left"
+            },
+            {
+              "key": "quantity",
+              "label": "Qty",
+              "align": "right"
+            },
+            {
+              "key": "uom",
+              "label": "UOM",
+              "align": "left"
+            },
+            {
+              "key": "rate",
+              "label": "Rate",
+              "align": "right"
+            },
+            {
+              "key": "taxable_value",
+              "label": "Taxable value",
+              "align": "right"
+            },
+            {
+              "key": "igst_rate",
+              "label": "IGST %",
+              "align": "right"
+            },
+            {
+              "key": "igst_amount",
+              "label": "IGST amount",
+              "align": "right"
+            },
+            {
+              "key": "total",
+              "label": "Total",
+              "align": "right"
+            }
+          ],
+          "rows": [
+            {
+              "id": "inv.items.r1",
+              "cells": {
+                "description": {
+                  "id": "inv.items.r1.description",
+                  "key": "description",
+                  "label": "Description",
+                  "section": null,
+                  "value": "Telecom Power Rectifier 2 kW, hot-swap",
+                  "normalizedValue": null,
+                  "confidence": 0.96,
+                  "page": 1,
+                  "box": {
+                    "x": 0.09492,
+                    "y": 0.41303,
+                    "width": 0.1691,
+                    "height": 0.02108
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                },
+                "part_number": {
+                  "id": "inv.items.r1.part_number",
+                  "key": "part_number",
+                  "label": "Part no.",
+                  "section": null,
+                  "value": "CAP-TPR-2K",
+                  "normalizedValue": null,
+                  "confidence": 0.99,
+                  "page": 1,
+                  "box": {
+                    "x": 0.11464,
+                    "y": 0.43847,
+                    "width": 0.06187,
+                    "height": 0.00771
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                },
+                "hsn": {
+                  "id": "inv.items.r1.hsn",
+                  "key": "hsn",
+                  "label": "HSN",
+                  "section": null,
+                  "value": "85044010",
+                  "normalizedValue": null,
+                  "confidence": 0.93,
+                  "page": 1,
+                  "box": {
+                    "x": 0.32277,
+                    "y": 0.42461,
+                    "width": 0.05375,
+                    "height": 0.0095
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                },
+                "quantity": {
+                  "id": "inv.items.r1.quantity",
+                  "key": "quantity",
+                  "label": "Qty",
+                  "section": null,
+                  "value": "220",
+                  "normalizedValue": "220",
+                  "confidence": 0.97,
+                  "page": 1,
+                  "box": {
+                    "x": 0.42224,
+                    "y": 0.42461,
+                    "width": 0.02016,
+                    "height": 0.0095
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                },
+                "uom": {
+                  "id": "inv.items.r1.uom",
+                  "key": "uom",
+                  "label": "UOM",
+                  "section": null,
+                  "value": "NOS",
+                  "normalizedValue": null,
+                  "confidence": 0.89,
+                  "page": 1,
+                  "box": {
+                    "x": 0.46244,
+                    "y": 0.42461,
+                    "width": 0.02688,
+                    "height": 0.0095
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                },
+                "rate": {
+                  "id": "inv.items.r1.rate",
+                  "key": "rate",
+                  "label": "Rate",
+                  "section": null,
+                  "value": "10,327.45",
+                  "normalizedValue": "10327.45",
+                  "confidence": 0.98,
+                  "page": 1,
+                  "box": {
+                    "x": 0.52204,
+                    "y": 0.42461,
+                    "width": 0.05375,
+                    "height": 0.0095
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                },
+                "taxable_value": {
+                  "id": "inv.items.r1.taxable_value",
+                  "key": "taxable_value",
+                  "label": "Taxable value",
+                  "section": null,
+                  "value": "22,72,039.00",
+                  "normalizedValue": "2272039.00",
+                  "confidence": 0.92,
+                  "page": 1,
+                  "box": {
+                    "x": 0.60528,
+                    "y": 0.42461,
+                    "width": 0.07055,
+                    "height": 0.0095
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                },
+                "igst_rate": {
+                  "id": "inv.items.r1.igst_rate",
+                  "key": "igst_rate",
+                  "label": "IGST %",
+                  "section": null,
+                  "value": "18%",
+                  "normalizedValue": null,
+                  "confidence": 0.99,
+                  "page": 1,
+                  "box": {
+                    "x": 0.6946,
+                    "y": 0.42461,
+                    "width": 0.02463,
+                    "height": 0.0095
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                },
+                "igst_amount": {
+                  "id": "inv.items.r1.igst_amount",
+                  "key": "igst_amount",
+                  "label": "IGST amount",
+                  "section": null,
+                  "value": "4,08,967.02",
+                  "normalizedValue": "408967.02",
+                  "confidence": 0.93,
+                  "page": 1,
+                  "box": {
+                    "x": 0.75013,
+                    "y": 0.42461,
+                    "width": 0.06383,
+                    "height": 0.0095
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                },
+                "total": {
+                  "id": "inv.items.r1.total",
+                  "key": "total",
+                  "label": "Total",
+                  "section": null,
+                  "value": "26,81,006.02",
+                  "normalizedValue": "2681006.02",
+                  "confidence": 0.98,
+                  "page": 1,
+                  "box": {
+                    "x": 0.8803,
+                    "y": 0.42461,
+                    "width": 0.07055,
+                    "height": 0.0095
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                }
+              }
+            },
+            {
+              "id": "inv.items.r2",
+              "cells": {
+                "description": {
+                  "id": "inv.items.r2.description",
+                  "key": "description",
+                  "label": "Description",
+                  "section": null,
+                  "value": "Set-Top Box Main Board, DVB-S2",
+                  "normalizedValue": null,
+                  "confidence": 0.93,
+                  "page": 1,
+                  "box": {
+                    "x": 0.09492,
+                    "y": 0.45846,
+                    "width": 0.1394,
+                    "height": 0.02197
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                },
+                "part_number": {
+                  "id": "inv.items.r2.part_number",
+                  "key": "part_number",
+                  "label": "Part no.",
+                  "section": null,
+                  "value": "CAP-STB-MB2",
+                  "normalizedValue": null,
+                  "confidence": 0.89,
+                  "page": 1,
+                  "box": {
+                    "x": 0.11464,
+                    "y": 0.48391,
+                    "width": 0.07097,
+                    "height": 0.00771
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                },
+                "hsn": {
+                  "id": "inv.items.r2.hsn",
+                  "key": "hsn",
+                  "label": "HSN",
+                  "section": null,
+                  "value": "85291099",
+                  "normalizedValue": null,
+                  "confidence": 0.91,
+                  "page": 1,
+                  "box": {
+                    "x": 0.32277,
+                    "y": 0.47093,
+                    "width": 0.05375,
+                    "height": 0.0095
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                },
+                "quantity": {
+                  "id": "inv.items.r2.quantity",
+                  "key": "quantity",
+                  "label": "Qty",
+                  "section": null,
+                  "value": "2,150",
+                  "normalizedValue": "2150",
+                  "confidence": 0.95,
+                  "page": 1,
+                  "box": {
+                    "x": 0.41215,
+                    "y": 0.47093,
+                    "width": 0.03024,
+                    "height": 0.0095
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                },
+                "uom": {
+                  "id": "inv.items.r2.uom",
+                  "key": "uom",
+                  "label": "UOM",
+                  "section": null,
+                  "value": "NOS",
+                  "normalizedValue": null,
+                  "confidence": 0.9,
+                  "page": 1,
+                  "box": {
+                    "x": 0.46244,
+                    "y": 0.47093,
+                    "width": 0.02688,
+                    "height": 0.0095
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                },
+                "rate": {
+                  "id": "inv.items.r2.rate",
+                  "key": "rate",
+                  "label": "Rate",
+                  "section": null,
+                  "value": "1,343.96",
+                  "normalizedValue": "1343.96",
+                  "confidence": 0.91,
+                  "page": 1,
+                  "box": {
+                    "x": 0.52876,
+                    "y": 0.47093,
+                    "width": 0.04703,
+                    "height": 0.0095
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                },
+                "taxable_value": {
+                  "id": "inv.items.r2.taxable_value",
+                  "key": "taxable_value",
+                  "label": "Taxable value",
+                  "section": null,
+                  "value": "28,89,514.00",
+                  "normalizedValue": "2889514.00",
+                  "confidence": 0.9,
+                  "page": 1,
+                  "box": {
+                    "x": 0.60528,
+                    "y": 0.47093,
+                    "width": 0.07055,
+                    "height": 0.0095
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                },
+                "igst_rate": {
+                  "id": "inv.items.r2.igst_rate",
+                  "key": "igst_rate",
+                  "label": "IGST %",
+                  "section": null,
+                  "value": "18%",
+                  "normalizedValue": null,
+                  "confidence": 0.89,
+                  "page": 1,
+                  "box": {
+                    "x": 0.6946,
+                    "y": 0.47093,
+                    "width": 0.02463,
+                    "height": 0.0095
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                },
+                "igst_amount": {
+                  "id": "inv.items.r2.igst_amount",
+                  "key": "igst_amount",
+                  "label": "IGST amount",
+                  "section": null,
+                  "value": "5,20,112.52",
+                  "normalizedValue": "520112.52",
+                  "confidence": 0.91,
+                  "page": 1,
+                  "box": {
+                    "x": 0.75062,
+                    "y": 0.47093,
+                    "width": 0.06333,
+                    "height": 0.0095
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                },
+                "total": {
+                  "id": "inv.items.r2.total",
+                  "key": "total",
+                  "label": "Total",
+                  "section": null,
+                  "value": "34,09,626.52",
+                  "normalizedValue": "3409626.52",
+                  "confidence": 0.98,
+                  "page": 1,
+                  "box": {
+                    "x": 0.8803,
+                    "y": 0.47093,
+                    "width": 0.07055,
+                    "height": 0.0095
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                }
+              }
+            },
+            {
+              "id": "inv.items.r3",
+              "cells": {
+                "description": {
+                  "id": "inv.items.r3.description",
+                  "key": "description",
+                  "label": "Description",
+                  "section": null,
+                  "value": "LED Lighting Driver 100W, 0-10V dimming",
+                  "normalizedValue": null,
+                  "confidence": 0.95,
+                  "page": 1,
+                  "box": {
+                    "x": 0.09492,
+                    "y": 0.50478,
+                    "width": 0.15252,
+                    "height": 0.02108
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                },
+                "part_number": {
+                  "id": "inv.items.r3.part_number",
+                  "key": "part_number",
+                  "label": "Part no.",
+                  "section": null,
+                  "value": "CAP-LED-100W",
+                  "normalizedValue": null,
+                  "confidence": 0.89,
+                  "page": 1,
+                  "box": {
+                    "x": 0.11464,
+                    "y": 0.53023,
+                    "width": 0.07641,
+                    "height": 0.00771
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                },
+                "hsn": {
+                  "id": "inv.items.r3.hsn",
+                  "key": "hsn",
+                  "label": "HSN",
+                  "section": null,
+                  "value": "85044090",
+                  "normalizedValue": null,
+                  "confidence": 0.94,
+                  "page": 1,
+                  "box": {
+                    "x": 0.32277,
+                    "y": 0.51725,
+                    "width": 0.05375,
+                    "height": 0.0095
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                },
+                "quantity": {
+                  "id": "inv.items.r3.quantity",
+                  "key": "quantity",
+                  "label": "Qty",
+                  "section": null,
+                  "value": "2,550",
+                  "normalizedValue": "2550",
+                  "confidence": 0.89,
+                  "page": 1,
+                  "box": {
+                    "x": 0.41215,
+                    "y": 0.51725,
+                    "width": 0.03024,
+                    "height": 0.0095
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                },
+                "uom": {
+                  "id": "inv.items.r3.uom",
+                  "key": "uom",
+                  "label": "UOM",
+                  "section": null,
+                  "value": "NOS",
+                  "normalizedValue": null,
+                  "confidence": 0.93,
+                  "page": 1,
+                  "box": {
+                    "x": 0.46244,
+                    "y": 0.51725,
+                    "width": 0.02688,
+                    "height": 0.0095
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                },
+                "rate": {
+                  "id": "inv.items.r3.rate",
+                  "key": "rate",
+                  "label": "Rate",
+                  "section": null,
+                  "value": "950.73",
+                  "normalizedValue": "950.73",
+                  "confidence": 0.88,
+                  "page": 1,
+                  "box": {
+                    "x": 0.53882,
+                    "y": 0.51725,
+                    "width": 0.03695,
+                    "height": 0.0095
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                },
+                "taxable_value": {
+                  "id": "inv.items.r3.taxable_value",
+                  "key": "taxable_value",
+                  "label": "Taxable value",
+                  "section": null,
+                  "value": "24,24,361.50",
+                  "normalizedValue": "2424361.50",
+                  "confidence": 0.94,
+                  "page": 1,
+                  "box": {
+                    "x": 0.60528,
+                    "y": 0.51725,
+                    "width": 0.07055,
+                    "height": 0.0095
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                },
+                "igst_rate": {
+                  "id": "inv.items.r3.igst_rate",
+                  "key": "igst_rate",
+                  "label": "IGST %",
+                  "section": null,
+                  "value": "18%",
+                  "normalizedValue": null,
+                  "confidence": 0.98,
+                  "page": 1,
+                  "box": {
+                    "x": 0.6946,
+                    "y": 0.51725,
+                    "width": 0.02463,
+                    "height": 0.0095
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                },
+                "igst_amount": {
+                  "id": "inv.items.r3.igst_amount",
+                  "key": "igst_amount",
+                  "label": "IGST amount",
+                  "section": null,
+                  "value": "4,36,385.07",
+                  "normalizedValue": "436385.07",
+                  "confidence": 0.68,
+                  "page": 1,
+                  "box": {
+                    "x": 0.75013,
+                    "y": 0.51725,
+                    "width": 0.06383,
+                    "height": 0.0095
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                },
+                "total": {
+                  "id": "inv.items.r3.total",
+                  "key": "total",
+                  "label": "Total",
+                  "section": null,
+                  "value": "28,60,746.57",
+                  "normalizedValue": "2860746.57",
+                  "confidence": 0.91,
+                  "page": 1,
+                  "box": {
+                    "x": 0.8803,
+                    "y": 0.51725,
+                    "width": 0.07055,
+                    "height": 0.0095
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                }
+              }
+            },
+            {
+              "id": "inv.items.r4",
+              "cells": {
+                "description": {
+                  "id": "inv.items.r4.description",
+                  "key": "description",
+                  "label": "Description",
+                  "section": null,
+                  "value": "EV Charger Control Board 22 kW, OCPP 2.0",
+                  "normalizedValue": null,
+                  "confidence": 0.97,
+                  "page": 1,
+                  "box": {
+                    "x": 0.09492,
+                    "y": 0.5511,
+                    "width": 0.18637,
+                    "height": 0.02108
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                },
+                "part_number": {
+                  "id": "inv.items.r4.part_number",
+                  "key": "part_number",
+                  "label": "Part no.",
+                  "section": null,
+                  "value": "CAP-EVC-CB22",
+                  "normalizedValue": null,
+                  "confidence": 0.89,
+                  "page": 1,
+                  "box": {
+                    "x": 0.11464,
+                    "y": 0.57566,
+                    "width": 0.07582,
+                    "height": 0.00771
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                },
+                "hsn": {
+                  "id": "inv.items.r4.hsn",
+                  "key": "hsn",
+                  "label": "HSN",
+                  "section": null,
+                  "value": "85371000",
+                  "normalizedValue": null,
+                  "confidence": 0.96,
+                  "page": 1,
+                  "box": {
+                    "x": 0.32277,
+                    "y": 0.56268,
+                    "width": 0.05375,
+                    "height": 0.0095
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                },
+                "quantity": {
+                  "id": "inv.items.r4.quantity",
+                  "key": "quantity",
+                  "label": "Qty",
+                  "section": null,
+                  "value": "230",
+                  "normalizedValue": "230",
+                  "confidence": 0.94,
+                  "page": 1,
+                  "box": {
+                    "x": 0.42224,
+                    "y": 0.56268,
+                    "width": 0.02016,
+                    "height": 0.0095
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                },
+                "uom": {
+                  "id": "inv.items.r4.uom",
+                  "key": "uom",
+                  "label": "UOM",
+                  "section": null,
+                  "value": "NOS",
+                  "normalizedValue": null,
+                  "confidence": 0.95,
+                  "page": 1,
+                  "box": {
+                    "x": 0.46244,
+                    "y": 0.56268,
+                    "width": 0.02688,
+                    "height": 0.0095
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                },
+                "rate": {
+                  "id": "inv.items.r4.rate",
+                  "key": "rate",
+                  "label": "Rate",
+                  "section": null,
+                  "value": "6,471.55",
+                  "normalizedValue": "6471.55",
+                  "confidence": 0.96,
+                  "page": 1,
+                  "box": {
+                    "x": 0.52876,
+                    "y": 0.56268,
+                    "width": 0.04703,
+                    "height": 0.0095
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                },
+                "taxable_value": {
+                  "id": "inv.items.r4.taxable_value",
+                  "key": "taxable_value",
+                  "label": "Taxable value",
+                  "section": null,
+                  "value": "14,88,456.50",
+                  "normalizedValue": "1488456.50",
+                  "confidence": 0.98,
+                  "page": 1,
+                  "box": {
+                    "x": 0.60528,
+                    "y": 0.56268,
+                    "width": 0.07055,
+                    "height": 0.0095
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                },
+                "igst_rate": {
+                  "id": "inv.items.r4.igst_rate",
+                  "key": "igst_rate",
+                  "label": "IGST %",
+                  "section": null,
+                  "value": "18%",
+                  "normalizedValue": null,
+                  "confidence": 0.93,
+                  "page": 1,
+                  "box": {
+                    "x": 0.6946,
+                    "y": 0.56268,
+                    "width": 0.02463,
+                    "height": 0.0095
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                },
+                "igst_amount": {
+                  "id": "inv.items.r4.igst_amount",
+                  "key": "igst_amount",
+                  "label": "IGST amount",
+                  "section": null,
+                  "value": "2,67,922.17",
+                  "normalizedValue": "267922.17",
+                  "confidence": 0.95,
+                  "page": 1,
+                  "box": {
+                    "x": 0.75013,
+                    "y": 0.56268,
+                    "width": 0.06383,
+                    "height": 0.0095
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                },
+                "total": {
+                  "id": "inv.items.r4.total",
+                  "key": "total",
+                  "label": "Total",
+                  "section": null,
+                  "value": "17,56,378.67",
+                  "normalizedValue": "1756378.67",
+                  "confidence": 0.88,
+                  "page": 1,
+                  "box": {
+                    "x": 0.8803,
+                    "y": 0.56268,
+                    "width": 0.07055,
+                    "height": 0.0095
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                }
+              }
+            },
+            {
+              "id": "inv.items.r5",
+              "cells": {
+                "description": {
+                  "id": "inv.items.r5.description",
+                  "key": "description",
+                  "label": "Description",
+                  "section": null,
+                  "value": "Smart Energy Meter PCBA, 1-Phase, 220V",
+                  "normalizedValue": null,
+                  "confidence": 0.96,
+                  "page": 1,
+                  "box": {
+                    "x": 0.09492,
+                    "y": 0.59653,
+                    "width": 0.15129,
+                    "height": 0.02108
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                },
+                "part_number": {
+                  "id": "inv.items.r5.part_number",
+                  "key": "part_number",
+                  "label": "Part no.",
+                  "section": null,
+                  "value": "CAP-SMB-1P220",
+                  "normalizedValue": null,
+                  "confidence": 0.9,
+                  "page": 1,
+                  "box": {
+                    "x": 0.11464,
+                    "y": 0.62198,
+                    "width": 0.07947,
+                    "height": 0.00771
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                },
+                "hsn": {
+                  "id": "inv.items.r5.hsn",
+                  "key": "hsn",
+                  "label": "HSN",
+                  "section": null,
+                  "value": "90289090",
+                  "normalizedValue": null,
+                  "confidence": 0.96,
+                  "page": 1,
+                  "box": {
+                    "x": 0.32277,
+                    "y": 0.60901,
+                    "width": 0.05375,
+                    "height": 0.0095
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                },
+                "quantity": {
+                  "id": "inv.items.r5.quantity",
+                  "key": "quantity",
+                  "label": "Qty",
+                  "section": null,
+                  "value": "750",
+                  "normalizedValue": "750",
+                  "confidence": 0.88,
+                  "page": 1,
+                  "box": {
+                    "x": 0.42224,
+                    "y": 0.60901,
+                    "width": 0.02016,
+                    "height": 0.0095
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                },
+                "uom": {
+                  "id": "inv.items.r5.uom",
+                  "key": "uom",
+                  "label": "UOM",
+                  "section": null,
+                  "value": "NOS",
+                  "normalizedValue": null,
+                  "confidence": 0.89,
+                  "page": 1,
+                  "box": {
+                    "x": 0.46244,
+                    "y": 0.60901,
+                    "width": 0.02688,
+                    "height": 0.0095
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                },
+                "rate": {
+                  "id": "inv.items.r5.rate",
+                  "key": "rate",
+                  "label": "Rate",
+                  "section": null,
+                  "value": "1,477.97",
+                  "normalizedValue": "1477.97",
+                  "confidence": 0.91,
+                  "page": 1,
+                  "box": {
+                    "x": 0.52876,
+                    "y": 0.60901,
+                    "width": 0.04703,
+                    "height": 0.0095
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                },
+                "taxable_value": {
+                  "id": "inv.items.r5.taxable_value",
+                  "key": "taxable_value",
+                  "label": "Taxable value",
+                  "section": null,
+                  "value": "11,08,477.50",
+                  "normalizedValue": "1108477.50",
+                  "confidence": 0.99,
+                  "page": 1,
+                  "box": {
+                    "x": 0.60577,
+                    "y": 0.60901,
+                    "width": 0.07005,
+                    "height": 0.0095
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                },
+                "igst_rate": {
+                  "id": "inv.items.r5.igst_rate",
+                  "key": "igst_rate",
+                  "label": "IGST %",
+                  "section": null,
+                  "value": "18%",
+                  "normalizedValue": null,
+                  "confidence": 0.92,
+                  "page": 1,
+                  "box": {
+                    "x": 0.6946,
+                    "y": 0.60901,
+                    "width": 0.02463,
+                    "height": 0.0095
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                },
+                "igst_amount": {
+                  "id": "inv.items.r5.igst_amount",
+                  "key": "igst_amount",
+                  "label": "IGST amount",
+                  "section": null,
+                  "value": "1,99,525.95",
+                  "normalizedValue": "199525.95",
+                  "confidence": 0.93,
+                  "page": 1,
+                  "box": {
+                    "x": 0.75013,
+                    "y": 0.60901,
+                    "width": 0.06383,
+                    "height": 0.0095
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                },
+                "total": {
+                  "id": "inv.items.r5.total",
+                  "key": "total",
+                  "label": "Total",
+                  "section": null,
+                  "value": "13,08,003.45",
+                  "normalizedValue": "1308003.45",
+                  "confidence": 0.9,
+                  "page": 1,
+                  "box": {
+                    "x": 0.8803,
+                    "y": 0.60901,
+                    "width": 0.07055,
+                    "height": 0.0095
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pl",
+      "type": "packing_list",
+      "label": "Packing List",
+      "pages": [
+        2
+      ],
+      "classifierConfidence": 0.95,
+      "confidence": 0.9335,
+      "fields": [
+        {
+          "id": "pl.packing_list_number",
+          "key": "packing_list_number",
+          "label": "P/L No.",
+          "section": "Reference",
+          "value": "CAP/PL/2025-26/0727",
+          "normalizedValue": null,
+          "confidence": 0.9,
+          "page": 2,
+          "box": {
+            "x": 0.73804,
+            "y": 0.16135,
+            "width": 0.13252,
+            "height": 0.01009
+          },
+          "corrected": false,
+          "originalValue": null
+        },
+        {
+          "id": "pl.packing_list_date",
+          "key": "packing_list_date",
+          "label": "P/L date",
+          "section": "Reference",
+          "value": "22-Jan-2026",
+          "normalizedValue": "2026-01-22",
+          "confidence": 0.99,
+          "page": 2,
+          "box": {
+            "x": 0.73804,
+            "y": 0.17382,
+            "width": 0.0714,
+            "height": 0.01009
+          },
+          "corrected": false,
+          "originalValue": null
+        },
+        {
+          "id": "pl.invoice_number",
+          "key": "invoice_number",
+          "label": "Invoice No.",
+          "section": "Reference",
+          "value": "CAP/2025-26/0727",
+          "normalizedValue": null,
+          "confidence": 0.95,
+          "page": 2,
+          "box": {
+            "x": 0.50969,
+            "y": 0.16135,
+            "width": 0.11189,
+            "height": 0.01009
+          },
+          "corrected": false,
+          "originalValue": null
+        },
+        {
+          "id": "pl.invoice_date",
+          "key": "invoice_date",
+          "label": "Invoice date",
+          "section": "Reference",
+          "value": "20-Jan-2026",
+          "normalizedValue": "2026-01-20",
+          "confidence": 0.95,
+          "page": 2,
+          "box": {
+            "x": 0.50969,
+            "y": 0.17382,
+            "width": 0.0714,
+            "height": 0.01009
+          },
+          "corrected": false,
+          "originalValue": null
+        },
+        {
+          "id": "pl.buyer_order_number",
+          "key": "buyer_order_number",
+          "label": "Buyer's Order No.",
+          "section": "Reference",
+          "value": "VSS/PO/261613",
+          "normalizedValue": null,
+          "confidence": 0.93,
+          "page": 2,
+          "box": {
+            "x": 0.50969,
+            "y": 0.21123,
+            "width": 0.09524,
+            "height": 0.01009
+          },
+          "corrected": false,
+          "originalValue": null
+        },
+        {
+          "id": "pl.exporter_name",
+          "key": "exporter_name",
+          "label": "Exporter",
+          "section": "Parties",
+          "value": "Celestra Assembly Private Limited",
+          "normalizedValue": null,
+          "confidence": 0.92,
+          "page": 2,
+          "box": {
+            "x": 0.053,
+            "y": 0.16135,
+            "width": 0.21221,
+            "height": 0.01009
+          },
+          "corrected": false,
+          "originalValue": null
+        },
+        {
+          "id": "pl.consignee_name",
+          "key": "consignee_name",
+          "label": "Consignee",
+          "section": "Parties",
+          "value": "Vayu Smart Systems Pvt. Ltd.",
+          "normalizedValue": null,
+          "confidence": 0.97,
+          "page": 2,
+          "box": {
+            "x": 0.053,
+            "y": 0.24686,
+            "width": 0.18277,
+            "height": 0.01009
+          },
+          "corrected": false,
+          "originalValue": null
+        },
+        {
+          "id": "pl.pre_carriage",
+          "key": "pre_carriage",
+          "label": "Pre-carriage by",
+          "section": "Shipment",
+          "value": "Road",
+          "normalizedValue": null,
+          "confidence": 0.9,
+          "page": 2,
+          "box": {
+            "x": 0.053,
+            "y": 0.35109,
+            "width": 0.03015,
+            "height": 0.01009
+          },
+          "corrected": false,
+          "originalValue": null
+        },
+        {
+          "id": "pl.place_of_receipt",
+          "key": "place_of_receipt",
+          "label": "Place of receipt",
+          "section": "Shipment",
+          "value": "Sriperumbudur",
+          "normalizedValue": null,
+          "confidence": 0.92,
+          "page": 2,
+          "box": {
+            "x": 0.28135,
+            "y": 0.35109,
+            "width": 0.08648,
+            "height": 0.01009
+          },
+          "corrected": false,
+          "originalValue": null
+        },
+        {
+          "id": "pl.flight",
+          "key": "flight",
+          "label": "Vessel / Flight",
+          "section": "Shipment",
+          "value": "FK3184 / 23-Jan-2026",
+          "normalizedValue": null,
+          "confidence": 0.99,
+          "page": 2,
+          "box": {
+            "x": 0.053,
+            "y": 0.38405,
+            "width": 0.12933,
+            "height": 0.01009
+          },
+          "corrected": false,
+          "originalValue": null
+        },
+        {
+          "id": "pl.port_of_loading",
+          "key": "port_of_loading",
+          "label": "Port of loading",
+          "section": "Shipment",
+          "value": "CHENNAI, INDIA (MAA)",
+          "normalizedValue": null,
+          "confidence": 0.95,
+          "page": 2,
+          "box": {
+            "x": 0.28135,
+            "y": 0.38405,
+            "width": 0.15748,
+            "height": 0.01009
+          },
+          "corrected": false,
+          "originalValue": null
+        },
+        {
+          "id": "pl.port_of_discharge",
+          "key": "port_of_discharge",
+          "label": "Port of discharge",
+          "section": "Shipment",
+          "value": "BENGALURU, INDIA (BLR)",
+          "normalizedValue": null,
+          "confidence": 0.92,
+          "page": 2,
+          "box": {
+            "x": 0.50969,
+            "y": 0.38405,
+            "width": 0.17574,
+            "height": 0.01009
+          },
+          "corrected": false,
+          "originalValue": null
+        },
+        {
+          "id": "pl.terms_of_delivery",
+          "key": "terms_of_delivery",
+          "label": "Terms of delivery",
+          "section": "Shipment",
+          "value": "EXW Sriperumbudur",
+          "normalizedValue": null,
+          "confidence": 0.92,
+          "page": 2,
+          "box": {
+            "x": 0.73804,
+            "y": 0.38405,
+            "width": 0.12231,
+            "height": 0.01009
+          },
+          "corrected": false,
+          "originalValue": null
+        },
+        {
+          "id": "pl.total_packages",
+          "key": "total_packages",
+          "label": "Total packages",
+          "section": "Package summary",
+          "value": "109 Corrugated Boxes",
+          "normalizedValue": null,
+          "confidence": 0.98,
+          "page": 2,
+          "box": {
+            "x": 0.18835,
+            "y": 0.66021,
+            "width": 0.12852,
+            "height": 0.01009
+          },
+          "corrected": false,
+          "originalValue": null
+        },
+        {
+          "id": "pl.total_net_weight",
+          "key": "total_net_weight",
+          "label": "Total net weight",
+          "section": "Package summary",
+          "value": "1,751.80 kg",
+          "normalizedValue": "1751.80",
+          "confidence": 0.96,
+          "page": 2,
+          "box": {
+            "x": 0.15998,
+            "y": 0.67357,
+            "width": 0.06784,
+            "height": 0.01009
+          },
+          "corrected": false,
+          "originalValue": null
+        },
+        {
+          "id": "pl.total_gross_weight",
+          "key": "total_gross_weight",
+          "label": "Total gross weight",
+          "section": "Package summary",
+          "value": "1,893.20 kg",
+          "normalizedValue": "1893.20",
+          "confidence": 0.91,
+          "page": 2,
+          "box": {
+            "x": 0.17268,
+            "y": 0.68693,
+            "width": 0.06784,
+            "height": 0.01009
+          },
+          "corrected": false,
+          "originalValue": null
+        },
+        {
+          "id": "pl.total_volume",
+          "key": "total_volume",
+          "label": "Total volume",
+          "section": "Package summary",
+          "value": "9.032 CBM",
+          "normalizedValue": "9.032",
+          "confidence": 0.89,
+          "page": 2,
+          "box": {
+            "x": 0.13906,
+            "y": 0.70029,
+            "width": 0.06746,
+            "height": 0.01009
+          },
+          "corrected": false,
+          "originalValue": null
+        }
+      ],
+      "tables": [
+        {
+          "id": "pl.items",
+          "label": "Packages",
+          "columns": [
+            {
+              "key": "marks",
+              "label": "Marks & Nos.",
+              "align": "left"
+            },
+            {
+              "key": "packages",
+              "label": "Packages",
+              "align": "left"
+            },
+            {
+              "key": "description",
+              "label": "Description",
+              "align": "left"
+            },
+            {
+              "key": "quantity",
+              "label": "Quantity",
+              "align": "right"
+            },
+            {
+              "key": "net_weight",
+              "label": "Net wt (kg)",
+              "align": "right"
+            },
+            {
+              "key": "gross_weight",
+              "label": "Gross wt (kg)",
+              "align": "right"
+            },
+            {
+              "key": "dimensions",
+              "label": "Dimensions (cm)",
+              "align": "left"
+            }
+          ],
+          "rows": [
+            {
+              "id": "pl.items.r1",
+              "cells": {
+                "marks": {
+                  "id": "pl.items.r1.marks",
+                  "key": "marks",
+                  "label": "Marks & Nos.",
+                  "section": null,
+                  "value": "C/No. 1-28",
+                  "normalizedValue": null,
+                  "confidence": 0.92,
+                  "page": 2,
+                  "box": {
+                    "x": 0.06691,
+                    "y": 0.454,
+                    "width": 0.06047,
+                    "height": 0.0095
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                },
+                "packages": {
+                  "id": "pl.items.r1.packages",
+                  "key": "packages",
+                  "label": "Packages",
+                  "section": null,
+                  "value": "28 Corrugated Boxes",
+                  "normalizedValue": null,
+                  "confidence": 0.9,
+                  "page": 2,
+                  "box": {
+                    "x": 0.16571,
+                    "y": 0.44866,
+                    "width": 0.07725,
+                    "height": 0.0193
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                },
+                "description": {
+                  "id": "pl.items.r1.description",
+                  "key": "description",
+                  "label": "Description",
+                  "section": null,
+                  "value": "Telecom Power Rectifier 2 kW, hot-swap",
+                  "normalizedValue": null,
+                  "confidence": 0.97,
+                  "page": 2,
+                  "box": {
+                    "x": 0.26642,
+                    "y": 0.44688,
+                    "width": 0.22172,
+                    "height": 0.0095
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                },
+                "quantity": {
+                  "id": "pl.items.r1.quantity",
+                  "key": "quantity",
+                  "label": "Quantity",
+                  "section": null,
+                  "value": "220 NOS",
+                  "normalizedValue": "220",
+                  "confidence": 0.97,
+                  "page": 2,
+                  "box": {
+                    "x": 0.59687,
+                    "y": 0.454,
+                    "width": 0.0504,
+                    "height": 0.0095
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                },
+                "net_weight": {
+                  "id": "pl.items.r1.net_weight",
+                  "key": "net_weight",
+                  "label": "Net wt (kg)",
+                  "section": null,
+                  "value": "484.00",
+                  "normalizedValue": "484.00",
+                  "confidence": 0.91,
+                  "page": 2,
+                  "box": {
+                    "x": 0.70081,
+                    "y": 0.454,
+                    "width": 0.03695,
+                    "height": 0.0095
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                },
+                "gross_weight": {
+                  "id": "pl.items.r1.gross_weight",
+                  "key": "gross_weight",
+                  "label": "Gross wt (kg)",
+                  "section": null,
+                  "value": "528.80",
+                  "normalizedValue": "528.80",
+                  "confidence": 0.93,
+                  "page": 2,
+                  "box": {
+                    "x": 0.80085,
+                    "y": 0.454,
+                    "width": 0.03695,
+                    "height": 0.0095
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                },
+                "dimensions": {
+                  "id": "pl.items.r1.dimensions",
+                  "key": "dimensions",
+                  "label": "Dimensions (cm)",
+                  "section": null,
+                  "value": "55x45x30",
+                  "normalizedValue": null,
+                  "confidence": 0.99,
+                  "page": 2,
+                  "box": {
+                    "x": 0.87475,
+                    "y": 0.454,
+                    "width": 0.05375,
+                    "height": 0.0095
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                }
+              }
+            },
+            {
+              "id": "pl.items.r2",
+              "cells": {
+                "marks": {
+                  "id": "pl.items.r2.marks",
+                  "key": "marks",
+                  "label": "Marks & Nos.",
+                  "section": null,
+                  "value": "C/No. 29-50",
+                  "normalizedValue": null,
+                  "confidence": 0.95,
+                  "page": 2,
+                  "box": {
+                    "x": 0.06354,
+                    "y": 0.48696,
+                    "width": 0.06719,
+                    "height": 0.0095
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                },
+                "packages": {
+                  "id": "pl.items.r2.packages",
+                  "key": "packages",
+                  "label": "Packages",
+                  "section": null,
+                  "value": "22 Corrugated Boxes",
+                  "normalizedValue": null,
+                  "confidence": 0.98,
+                  "page": 2,
+                  "box": {
+                    "x": 0.16571,
+                    "y": 0.48251,
+                    "width": 0.07725,
+                    "height": 0.0193
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                },
+                "description": {
+                  "id": "pl.items.r2.description",
+                  "key": "description",
+                  "label": "Description",
+                  "section": null,
+                  "value": "Set-Top Box Main Board, DVB-S2",
+                  "normalizedValue": null,
+                  "confidence": 0.95,
+                  "page": 2,
+                  "box": {
+                    "x": 0.26642,
+                    "y": 0.48073,
+                    "width": 0.1898,
+                    "height": 0.0095
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                },
+                "quantity": {
+                  "id": "pl.items.r2.quantity",
+                  "key": "quantity",
+                  "label": "Quantity",
+                  "section": null,
+                  "value": "2,150 NOS",
+                  "normalizedValue": "2150",
+                  "confidence": 0.93,
+                  "page": 2,
+                  "box": {
+                    "x": 0.58678,
+                    "y": 0.48696,
+                    "width": 0.06048,
+                    "height": 0.0095
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                },
+                "net_weight": {
+                  "id": "pl.items.r2.net_weight",
+                  "key": "net_weight",
+                  "label": "Net wt (kg)",
+                  "section": null,
+                  "value": "236.50",
+                  "normalizedValue": "236.50",
+                  "confidence": 0.9,
+                  "page": 2,
+                  "box": {
+                    "x": 0.70081,
+                    "y": 0.48696,
+                    "width": 0.03695,
+                    "height": 0.0095
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                },
+                "gross_weight": {
+                  "id": "pl.items.r2.gross_weight",
+                  "key": "gross_weight",
+                  "label": "Gross wt (kg)",
+                  "section": null,
+                  "value": "260.70",
+                  "normalizedValue": "260.70",
+                  "confidence": 0.89,
+                  "page": 2,
+                  "box": {
+                    "x": 0.80085,
+                    "y": 0.48696,
+                    "width": 0.03695,
+                    "height": 0.0095
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                },
+                "dimensions": {
+                  "id": "pl.items.r2.dimensions",
+                  "key": "dimensions",
+                  "label": "Dimensions (cm)",
+                  "section": null,
+                  "value": "55x45x40",
+                  "normalizedValue": null,
+                  "confidence": 0.88,
+                  "page": 2,
+                  "box": {
+                    "x": 0.87475,
+                    "y": 0.48696,
+                    "width": 0.05375,
+                    "height": 0.0095
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                }
+              }
+            },
+            {
+              "id": "pl.items.r3",
+              "cells": {
+                "marks": {
+                  "id": "pl.items.r3.marks",
+                  "key": "marks",
+                  "label": "Marks & Nos.",
+                  "section": null,
+                  "value": "C/No. 51-93",
+                  "normalizedValue": null,
+                  "confidence": 0.89,
+                  "page": 2,
+                  "box": {
+                    "x": 0.06354,
+                    "y": 0.52081,
+                    "width": 0.06719,
+                    "height": 0.0095
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                },
+                "packages": {
+                  "id": "pl.items.r3.packages",
+                  "key": "packages",
+                  "label": "Packages",
+                  "section": null,
+                  "value": "43 Corrugated Boxes",
+                  "normalizedValue": null,
+                  "confidence": 0.99,
+                  "page": 2,
+                  "box": {
+                    "x": 0.16571,
+                    "y": 0.51636,
+                    "width": 0.07725,
+                    "height": 0.0193
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                },
+                "description": {
+                  "id": "pl.items.r3.description",
+                  "key": "description",
+                  "label": "Description",
+                  "section": null,
+                  "value": "LED Lighting Driver 100W, 0-10V dimming",
+                  "normalizedValue": null,
+                  "confidence": 0.9,
+                  "page": 2,
+                  "box": {
+                    "x": 0.26642,
+                    "y": 0.51458,
+                    "width": 0.24186,
+                    "height": 0.0095
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                },
+                "quantity": {
+                  "id": "pl.items.r3.quantity",
+                  "key": "quantity",
+                  "label": "Quantity",
+                  "section": null,
+                  "value": "2,550 NOS",
+                  "normalizedValue": "2550",
+                  "confidence": 0.94,
+                  "page": 2,
+                  "box": {
+                    "x": 0.58678,
+                    "y": 0.52081,
+                    "width": 0.06048,
+                    "height": 0.0095
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                },
+                "net_weight": {
+                  "id": "pl.items.r3.net_weight",
+                  "key": "net_weight",
+                  "label": "Net wt (kg)",
+                  "section": null,
+                  "value": "892.50",
+                  "normalizedValue": "892.50",
+                  "confidence": 0.95,
+                  "page": 2,
+                  "box": {
+                    "x": 0.70081,
+                    "y": 0.52081,
+                    "width": 0.03695,
+                    "height": 0.0095
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                },
+                "gross_weight": {
+                  "id": "pl.items.r3.gross_weight",
+                  "key": "gross_weight",
+                  "label": "Gross wt (kg)",
+                  "section": null,
+                  "value": "944.10",
+                  "normalizedValue": "944.10",
+                  "confidence": 0.95,
+                  "page": 2,
+                  "box": {
+                    "x": 0.80085,
+                    "y": 0.52081,
+                    "width": 0.03695,
+                    "height": 0.0095
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                },
+                "dimensions": {
+                  "id": "pl.items.r3.dimensions",
+                  "key": "dimensions",
+                  "label": "Dimensions (cm)",
+                  "section": null,
+                  "value": "55x40x35",
+                  "normalizedValue": null,
+                  "confidence": 0.9,
+                  "page": 2,
+                  "box": {
+                    "x": 0.87475,
+                    "y": 0.52081,
+                    "width": 0.05375,
+                    "height": 0.0095
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                }
+              }
+            },
+            {
+              "id": "pl.items.r4",
+              "cells": {
+                "marks": {
+                  "id": "pl.items.r4.marks",
+                  "key": "marks",
+                  "label": "Marks & Nos.",
+                  "section": null,
+                  "value": "C/No. 94-101",
+                  "normalizedValue": null,
+                  "confidence": 0.88,
+                  "page": 2,
+                  "box": {
+                    "x": 0.06019,
+                    "y": 0.55467,
+                    "width": 0.07391,
+                    "height": 0.0095
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                },
+                "packages": {
+                  "id": "pl.items.r4.packages",
+                  "key": "packages",
+                  "label": "Packages",
+                  "section": null,
+                  "value": "8 Corrugated Boxes",
+                  "normalizedValue": null,
+                  "confidence": 0.97,
+                  "page": 2,
+                  "box": {
+                    "x": 0.16908,
+                    "y": 0.54932,
+                    "width": 0.07053,
+                    "height": 0.0193
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                },
+                "description": {
+                  "id": "pl.items.r4.description",
+                  "key": "description",
+                  "label": "Description",
+                  "section": null,
+                  "value": "EV Charger Control Board 22 kW, OCPP 2.0",
+                  "normalizedValue": null,
+                  "confidence": 0.88,
+                  "page": 2,
+                  "box": {
+                    "x": 0.26642,
+                    "y": 0.54843,
+                    "width": 0.243,
+                    "height": 0.0095
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                },
+                "quantity": {
+                  "id": "pl.items.r4.quantity",
+                  "key": "quantity",
+                  "label": "Quantity",
+                  "section": null,
+                  "value": "230 NOS",
+                  "normalizedValue": "230",
+                  "confidence": 0.88,
+                  "page": 2,
+                  "box": {
+                    "x": 0.59687,
+                    "y": 0.55467,
+                    "width": 0.0504,
+                    "height": 0.0095
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                },
+                "net_weight": {
+                  "id": "pl.items.r4.net_weight",
+                  "key": "net_weight",
+                  "label": "Net wt (kg)",
+                  "section": null,
+                  "value": "71.30",
+                  "normalizedValue": "71.30",
+                  "confidence": 0.95,
+                  "page": 2,
+                  "box": {
+                    "x": 0.70753,
+                    "y": 0.55467,
+                    "width": 0.03024,
+                    "height": 0.0095
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                },
+                "gross_weight": {
+                  "id": "pl.items.r4.gross_weight",
+                  "key": "gross_weight",
+                  "label": "Gross wt (kg)",
+                  "section": null,
+                  "value": "82.50",
+                  "normalizedValue": "82.50",
+                  "confidence": 0.93,
+                  "page": 2,
+                  "box": {
+                    "x": 0.80756,
+                    "y": 0.55467,
+                    "width": 0.03024,
+                    "height": 0.0095
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                },
+                "dimensions": {
+                  "id": "pl.items.r4.dimensions",
+                  "key": "dimensions",
+                  "label": "Dimensions (cm)",
+                  "section": null,
+                  "value": "60x40x35",
+                  "normalizedValue": null,
+                  "confidence": 0.88,
+                  "page": 2,
+                  "box": {
+                    "x": 0.87475,
+                    "y": 0.55467,
+                    "width": 0.05375,
+                    "height": 0.0095
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                }
+              }
+            },
+            {
+              "id": "pl.items.r5",
+              "cells": {
+                "marks": {
+                  "id": "pl.items.r5.marks",
+                  "key": "marks",
+                  "label": "Marks & Nos.",
+                  "section": null,
+                  "value": "C/No. 102-109",
+                  "normalizedValue": null,
+                  "confidence": 0.92,
+                  "page": 2,
+                  "box": {
+                    "x": 0.05682,
+                    "y": 0.58852,
+                    "width": 0.08063,
+                    "height": 0.0095
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                },
+                "packages": {
+                  "id": "pl.items.r5.packages",
+                  "key": "packages",
+                  "label": "Packages",
+                  "section": null,
+                  "value": "8 Corrugated Boxes",
+                  "normalizedValue": null,
+                  "confidence": 0.95,
+                  "page": 2,
+                  "box": {
+                    "x": 0.16908,
+                    "y": 0.58317,
+                    "width": 0.07053,
+                    "height": 0.0193
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                },
+                "description": {
+                  "id": "pl.items.r5.description",
+                  "key": "description",
+                  "label": "Description",
+                  "section": null,
+                  "value": "Smart Energy Meter PCBA, 1-Phase, 220V",
+                  "normalizedValue": null,
+                  "confidence": 0.98,
+                  "page": 2,
+                  "box": {
+                    "x": 0.26642,
+                    "y": 0.58139,
+                    "width": 0.23377,
+                    "height": 0.0095
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                },
+                "quantity": {
+                  "id": "pl.items.r5.quantity",
+                  "key": "quantity",
+                  "label": "Quantity",
+                  "section": null,
+                  "value": "750 NOS",
+                  "normalizedValue": "750",
+                  "confidence": 0.97,
+                  "page": 2,
+                  "box": {
+                    "x": 0.59687,
+                    "y": 0.58852,
+                    "width": 0.0504,
+                    "height": 0.0095
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                },
+                "net_weight": {
+                  "id": "pl.items.r5.net_weight",
+                  "key": "net_weight",
+                  "label": "Net wt (kg)",
+                  "section": null,
+                  "value": "67.50",
+                  "normalizedValue": "67.50",
+                  "confidence": 0.97,
+                  "page": 2,
+                  "box": {
+                    "x": 0.70753,
+                    "y": 0.58852,
+                    "width": 0.03024,
+                    "height": 0.0095
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                },
+                "gross_weight": {
+                  "id": "pl.items.r5.gross_weight",
+                  "key": "gross_weight",
+                  "label": "Gross wt (kg)",
+                  "section": null,
+                  "value": "77.10",
+                  "normalizedValue": "77.10",
+                  "confidence": 0.88,
+                  "page": 2,
+                  "box": {
+                    "x": 0.80756,
+                    "y": 0.58852,
+                    "width": 0.03024,
+                    "height": 0.0095
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                },
+                "dimensions": {
+                  "id": "pl.items.r5.dimensions",
+                  "key": "dimensions",
+                  "label": "Dimensions (cm)",
+                  "section": null,
+                  "value": "55x45x40",
+                  "normalizedValue": null,
+                  "confidence": 0.96,
+                  "page": 2,
+                  "box": {
+                    "x": 0.87475,
+                    "y": 0.58852,
+                    "width": 0.05375,
+                    "height": 0.0095
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "awb",
+      "type": "air_waybill",
+      "label": "House Air Waybill",
+      "pages": [
+        3
+      ],
+      "classifierConfidence": 0.93,
+      "confidence": 0.9241,
+      "fields": [
+        {
+          "id": "awb.hawb_number",
+          "key": "hawb_number",
+          "label": "HAWB No.",
+          "section": "Waybill",
+          "value": "CAF/MAA/26/28641",
+          "normalizedValue": null,
+          "confidence": 0.9,
+          "page": 3,
+          "box": {
+            "x": 0.55513,
+            "y": 0.105,
+            "width": 0.19025,
+            "height": 0.01484
+          },
+          "corrected": false,
+          "originalValue": null
+        },
+        {
+          "id": "awb.mawb_number",
+          "key": "mawb_number",
+          "label": "MAWB No.",
+          "section": "Waybill",
+          "value": "659-17646160",
+          "normalizedValue": null,
+          "confidence": 0.74,
+          "page": 3,
+          "box": {
+            "x": 0.55513,
+            "y": 0.14598,
+            "width": 0.13547,
+            "height": 0.01484
+          },
+          "corrected": false,
+          "originalValue": null
+        },
+        {
+          "id": "awb.carrier",
+          "key": "carrier",
+          "label": "Carrier",
+          "section": "Waybill",
+          "value": "Formosa Skyline Cargo Airlines",
+          "normalizedValue": null,
+          "confidence": 0.88,
+          "page": 3,
+          "box": {
+            "x": 0.61259,
+            "y": 0.13317,
+            "width": 0.14525,
+            "height": 0.00736
+          },
+          "corrected": false,
+          "originalValue": null
+        },
+        {
+          "id": "awb.forwarder",
+          "key": "forwarder",
+          "label": "Issued by",
+          "section": "Waybill",
+          "value": "Coromandel Air Freight Pvt. Ltd.",
+          "normalizedValue": null,
+          "confidence": 0.88,
+          "page": 3,
+          "box": {
+            "x": 0.10955,
+            "y": 0.02881,
+            "width": 0.33539,
+            "height": 0.01544
+          },
+          "corrected": false,
+          "originalValue": null
+        },
+        {
+          "id": "awb.issue_date",
+          "key": "issue_date",
+          "label": "Issue date",
+          "section": "Waybill",
+          "value": "23 Jan 2026",
+          "normalizedValue": "2026-01-23",
+          "confidence": 0.89,
+          "page": 3,
+          "box": {
+            "x": 0.65183,
+            "y": 0.81479,
+            "width": 0.06474,
+            "height": 0.00831
+          },
+          "corrected": false,
+          "originalValue": null
+        },
+        {
+          "id": "awb.shipper_name",
+          "key": "shipper_name",
+          "label": "Shipper",
+          "section": "Parties",
+          "value": "Celestra Assembly Private Limited",
+          "normalizedValue": null,
+          "confidence": 0.89,
+          "page": 3,
+          "box": {
+            "x": 0.04223,
+            "y": 0.10387,
+            "width": 0.21983,
+            "height": 0.0095
+          },
+          "corrected": false,
+          "originalValue": null
+        },
+        {
+          "id": "awb.consignee_name",
+          "key": "consignee_name",
+          "label": "Consignee",
+          "section": "Parties",
+          "value": "Vayu Smart Systems Pvt. Ltd.",
+          "normalizedValue": null,
+          "confidence": 0.88,
+          "page": 3,
+          "box": {
+            "x": 0.04223,
+            "y": 0.18582,
+            "width": 0.18895,
+            "height": 0.0095
+          },
+          "corrected": false,
+          "originalValue": null
+        },
+        {
+          "id": "awb.airport_of_departure",
+          "key": "airport_of_departure",
+          "label": "Airport of departure",
+          "section": "Route",
+          "value": "CHENNAI (MAA)",
+          "normalizedValue": null,
+          "confidence": 0.91,
+          "page": 3,
+          "box": {
+            "x": 0.27536,
+            "y": 0.27312,
+            "width": 0.10228,
+            "height": 0.0095
+          },
+          "corrected": false,
+          "originalValue": null
+        },
+        {
+          "id": "awb.airport_of_destination",
+          "key": "airport_of_destination",
+          "label": "Airport of destination",
+          "section": "Route",
+          "value": "BENGALURU (BLR)",
+          "normalizedValue": null,
+          "confidence": 0.91,
+          "page": 3,
+          "box": {
+            "x": 0.50849,
+            "y": 0.27312,
+            "width": 0.12246,
+            "height": 0.0095
+          },
+          "corrected": false,
+          "originalValue": null
+        },
+        {
+          "id": "awb.flight",
+          "key": "flight",
+          "label": "Flight / date",
+          "section": "Route",
+          "value": "FK3184 / 23 Jan 2026 MAA-BLR",
+          "normalizedValue": null,
+          "confidence": 0.98,
+          "page": 3,
+          "box": {
+            "x": 0.04223,
+            "y": 0.31856,
+            "width": 0.19944,
+            "height": 0.0095
+          },
+          "corrected": false,
+          "originalValue": null
+        },
+        {
+          "id": "awb.incoterms",
+          "key": "incoterms",
+          "label": "Incoterms",
+          "section": "Route",
+          "value": "EXW Sriperumbudur",
+          "normalizedValue": null,
+          "confidence": 0.95,
+          "page": 3,
+          "box": {
+            "x": 0.50849,
+            "y": 0.31856,
+            "width": 0.12322,
+            "height": 0.0095
+          },
+          "corrected": false,
+          "originalValue": null
+        },
+        {
+          "id": "awb.freight_terms",
+          "key": "freight_terms",
+          "label": "Freight",
+          "section": "Route",
+          "value": "PREPAID",
+          "normalizedValue": null,
+          "confidence": 0.95,
+          "page": 3,
+          "box": {
+            "x": 0.74162,
+            "y": 0.31856,
+            "width": 0.058,
+            "height": 0.0095
+          },
+          "corrected": false,
+          "originalValue": null
+        },
+        {
+          "id": "awb.pieces",
+          "key": "pieces",
+          "label": "Pieces",
+          "section": "Cargo",
+          "value": "109",
+          "normalizedValue": null,
+          "confidence": 0.89,
+          "page": 3,
+          "box": {
+            "x": 0.23195,
+            "y": 0.38715,
+            "width": 0.02242,
+            "height": 0.0095
+          },
+          "corrected": false,
+          "originalValue": null
+        },
+        {
+          "id": "awb.gross_weight",
+          "key": "gross_weight",
+          "label": "Gross weight (kg)",
+          "section": "Cargo",
+          "value": "1,893.2",
+          "normalizedValue": "1893.2",
+          "confidence": 0.88,
+          "page": 3,
+          "box": {
+            "x": 0.74194,
+            "y": 0.38715,
+            "width": 0.04483,
+            "height": 0.0095
+          },
+          "corrected": false,
+          "originalValue": null
+        },
+        {
+          "id": "awb.chargeable_weight",
+          "key": "chargeable_weight",
+          "label": "Chargeable weight (kg)",
+          "section": "Cargo",
+          "value": "1,893.5",
+          "normalizedValue": "1893.5",
+          "confidence": 0.98,
+          "page": 3,
+          "box": {
+            "x": 0.84197,
+            "y": 0.38715,
+            "width": 0.04483,
+            "height": 0.0095
+          },
+          "corrected": false,
+          "originalValue": null
+        },
+        {
+          "id": "awb.volume",
+          "key": "volume",
+          "label": "Volume (m³)",
+          "section": "Cargo",
+          "value": "9.032",
+          "normalizedValue": "9.032",
+          "confidence": 0.91,
+          "page": 3,
+          "box": {
+            "x": 0.92464,
+            "y": 0.38715,
+            "width": 0.03363,
+            "height": 0.0095
+          },
+          "corrected": false,
+          "originalValue": null
+        },
+        {
+          "id": "awb.goods_description",
+          "key": "goods_description",
+          "label": "Description of goods",
+          "section": "Cargo",
+          "value": "ELECTRONIC ASSEMBLIES (PCBA) AND POWER SUPPLIES",
+          "normalizedValue": null,
+          "confidence": 0.98,
+          "page": 3,
+          "box": {
+            "x": 0.32805,
+            "y": 0.38715,
+            "width": 0.30988,
+            "height": 0.02108
+          },
+          "corrected": false,
+          "originalValue": null
+        },
+        {
+          "id": "awb.invoice_reference",
+          "key": "invoice_reference",
+          "label": "Invoice reference",
+          "section": "Cargo",
+          "value": "CAP/2025-26/0727",
+          "normalizedValue": null,
+          "confidence": 0.96,
+          "page": 3,
+          "box": {
+            "x": 0.32805,
+            "y": 0.42367,
+            "width": 0.11431,
+            "height": 0.0095
+          },
+          "corrected": false,
+          "originalValue": null
+        },
+        {
+          "id": "awb.total_charges",
+          "key": "total_charges",
+          "label": "Total charges (INR)",
+          "section": "Charges",
+          "value": "7,86,928.95",
+          "normalizedValue": "786928.95",
+          "confidence": 0.96,
+          "page": 3,
+          "box": {
+            "x": 0.51099,
+            "y": 0.64549,
+            "width": 0.07099,
+            "height": 0.0095
+          },
+          "corrected": false,
+          "originalValue": null
+        },
+        {
+          "id": "awb.declared_value_customs",
+          "key": "declared_value_customs",
+          "label": "Declared value for customs",
+          "section": "Charges",
+          "value": "INR 1,20,15,761.00",
+          "normalizedValue": "12015761.00",
+          "confidence": 0.99,
+          "page": 3,
+          "box": {
+            "x": 0.74737,
+            "y": 0.59917,
+            "width": 0.11654,
+            "height": 0.0095
+          },
+          "corrected": false,
+          "originalValue": null
+        }
+      ],
+      "tables": [
+        {
+          "id": "awb.charges",
+          "label": "Charges",
+          "columns": [
+            {
+              "key": "charge",
+              "label": "Charge",
+              "align": "left"
+            },
+            {
+              "key": "rate",
+              "label": "Rate",
+              "align": "left"
+            },
+            {
+              "key": "prepaid",
+              "label": "Prepaid (INR)",
+              "align": "right"
+            }
+          ],
+          "rows": [
+            {
+              "id": "awb.charges.r1",
+              "cells": {
+                "charge": {
+                  "id": "awb.charges.r1.charge",
+                  "key": "charge",
+                  "label": "Charge",
+                  "section": null,
+                  "value": "Air freight",
+                  "normalizedValue": null,
+                  "confidence": 0.95,
+                  "page": 3,
+                  "box": {
+                    "x": 0.04223,
+                    "y": 0.56977,
+                    "width": 0.0575,
+                    "height": 0.0095
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                },
+                "rate": {
+                  "id": "awb.charges.r1.rate",
+                  "key": "rate",
+                  "label": "Rate",
+                  "section": null,
+                  "value": "1,893.5 kg x 385.94",
+                  "normalizedValue": null,
+                  "confidence": 0.95,
+                  "page": 3,
+                  "box": {
+                    "x": 0.27839,
+                    "y": 0.56977,
+                    "width": 0.11805,
+                    "height": 0.0095
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                },
+                "prepaid": {
+                  "id": "awb.charges.r1.prepaid",
+                  "key": "prepaid",
+                  "label": "Prepaid (INR)",
+                  "section": null,
+                  "value": "7,30,777.39",
+                  "normalizedValue": "730777.39",
+                  "confidence": 0.95,
+                  "page": 3,
+                  "box": {
+                    "x": 0.51099,
+                    "y": 0.56977,
+                    "width": 0.07099,
+                    "height": 0.0095
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                }
+              }
+            },
+            {
+              "id": "awb.charges.r2",
+              "cells": {
+                "charge": {
+                  "id": "awb.charges.r2.charge",
+                  "key": "charge",
+                  "label": "Charge",
+                  "section": null,
+                  "value": "Terminal handling",
+                  "normalizedValue": null,
+                  "confidence": 0.89,
+                  "page": 3,
+                  "box": {
+                    "x": 0.04223,
+                    "y": 0.58848,
+                    "width": 0.10532,
+                    "height": 0.0095
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                },
+                "rate": {
+                  "id": "awb.charges.r2.rate",
+                  "key": "rate",
+                  "label": "Rate",
+                  "section": null,
+                  "value": "HDL",
+                  "normalizedValue": null,
+                  "confidence": 0.94,
+                  "page": 3,
+                  "box": {
+                    "x": 0.27839,
+                    "y": 0.58848,
+                    "width": 0.02688,
+                    "height": 0.0095
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                },
+                "prepaid": {
+                  "id": "awb.charges.r2.prepaid",
+                  "key": "prepaid",
+                  "label": "Prepaid (INR)",
+                  "section": null,
+                  "value": "47,310.56",
+                  "normalizedValue": "47310.56",
+                  "confidence": 0.94,
+                  "page": 3,
+                  "box": {
+                    "x": 0.5222,
+                    "y": 0.58848,
+                    "width": 0.05978,
+                    "height": 0.0095
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                }
+              }
+            },
+            {
+              "id": "awb.charges.r3",
+              "cells": {
+                "charge": {
+                  "id": "awb.charges.r3.charge",
+                  "key": "charge",
+                  "label": "Charge",
+                  "section": null,
+                  "value": "Export customs clearance",
+                  "normalizedValue": null,
+                  "confidence": 0.94,
+                  "page": 3,
+                  "box": {
+                    "x": 0.04223,
+                    "y": 0.60807,
+                    "width": 0.1546,
+                    "height": 0.0095
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                },
+                "rate": {
+                  "id": "awb.charges.r3.rate",
+                  "key": "rate",
+                  "label": "Rate",
+                  "section": null,
+                  "value": "CUS",
+                  "normalizedValue": null,
+                  "confidence": 0.92,
+                  "page": 3,
+                  "box": {
+                    "x": 0.27839,
+                    "y": 0.60807,
+                    "width": 0.02837,
+                    "height": 0.0095
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                },
+                "prepaid": {
+                  "id": "awb.charges.r3.prepaid",
+                  "key": "prepaid",
+                  "label": "Prepaid (INR)",
+                  "section": null,
+                  "value": "6,315.00",
+                  "normalizedValue": "6315.00",
+                  "confidence": 0.96,
+                  "page": 3,
+                  "box": {
+                    "x": 0.52968,
+                    "y": 0.60807,
+                    "width": 0.05231,
+                    "height": 0.0095
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                }
+              }
+            },
+            {
+              "id": "awb.charges.r4",
+              "cells": {
+                "charge": {
+                  "id": "awb.charges.r4.charge",
+                  "key": "charge",
+                  "label": "Charge",
+                  "section": null,
+                  "value": "Documentation fee",
+                  "normalizedValue": null,
+                  "confidence": 0.96,
+                  "page": 3,
+                  "box": {
+                    "x": 0.04223,
+                    "y": 0.62678,
+                    "width": 0.1128,
+                    "height": 0.0095
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                },
+                "rate": {
+                  "id": "awb.charges.r4.rate",
+                  "key": "rate",
+                  "label": "Rate",
+                  "section": null,
+                  "value": "DOC",
+                  "normalizedValue": null,
+                  "confidence": 0.97,
+                  "page": 3,
+                  "box": {
+                    "x": 0.27839,
+                    "y": 0.62678,
+                    "width": 0.02986,
+                    "height": 0.0095
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                },
+                "prepaid": {
+                  "id": "awb.charges.r4.prepaid",
+                  "key": "prepaid",
+                  "label": "Prepaid (INR)",
+                  "section": null,
+                  "value": "2,526.00",
+                  "normalizedValue": "2526.00",
+                  "confidence": 0.89,
+                  "page": 3,
+                  "box": {
+                    "x": 0.52968,
+                    "y": 0.62678,
+                    "width": 0.05231,
+                    "height": 0.0095
+                  },
+                  "corrected": false,
+                  "originalValue": null
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

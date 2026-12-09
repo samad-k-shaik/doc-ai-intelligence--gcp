@@ -20,6 +20,7 @@ TypeScript source of truth: [`frontend/src/api/types.ts`](../frontend/src/api/ty
 | Pages | 1-based and relative to the **original uploaded PDF**, never to the split per-page file. |
 | Boxes | Normalized 0–1 with the origin at the **top-left** of the page. This is the same coordinate system as Document AI `normalizedVertices`. |
 | Values | `value` is the text **as printed**, so Indian grouping is kept (e.g. `1,20,15,761.00`). Machine-friendly forms go in `normalizedValue`. |
+| Reserved ids | Document ids starting with `demo-` belong to the UI's demo data, which stays in the browser. The backend must never issue such ids. |
 
 ## Document status
 

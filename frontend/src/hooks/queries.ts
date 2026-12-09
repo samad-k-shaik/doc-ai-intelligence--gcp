@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { api } from '../api'
+import { api, DEMO_ID, isDemoId } from '../api'
 import type { DocumentDetail, DocumentSummary } from '../api/types'
 import { isProcessing } from '../lib/status'
 
@@ -79,6 +79,35 @@ export function useUpdateField(documentId: string) {
       api.updateField(documentId, fieldId, { value }),
     onSuccess: (detail: DocumentDetail) => {
       queryClient.setQueryData(queryKeys.document(documentId), detail)
+      void queryClient.invalidateQueries({ queryKey: queryKeys.documents, exact: true })
+    },
+  })
+}
+
+// --- Demo seed data -----------------------------------------------------------
+
+export function useRunDemo() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: () => api.demo.run(),
+    onSuccess: (summary) => {
+      queryClient.setQueryData<DocumentSummary[]>(queryKeys.documents, (list) =>
+        list ? [summary, ...list.filter((d) => d.id !== summary.id)] : list,
+      )
+      // Also refreshes a cached review screen of an earlier demo run.
+      void queryClient.invalidateQueries({ queryKey: queryKeys.documents })
+    },
+  })
+}
+
+export function useDeleteDemo() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: () => api.demo.remove(),
+    onSuccess: () => {
+      queryClient.setQueryData<DocumentSummary[]>(queryKeys.documents, (list) => list?.filter((d) => !isDemoId(d.id)))
+      queryClient.removeQueries({ queryKey: queryKeys.document(DEMO_ID) })
+      queryClient.removeQueries({ queryKey: queryKeys.pdfUrl(DEMO_ID) })
       void queryClient.invalidateQueries({ queryKey: queryKeys.documents, exact: true })
     },
   })

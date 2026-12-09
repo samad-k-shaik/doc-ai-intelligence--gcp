@@ -1,7 +1,9 @@
 import clsx from 'clsx'
 import { ChevronRight, FileText, Inbox, Search, Upload } from 'lucide-react'
 import { Link, useNavigate, useSearchParams } from 'react-router'
+import { isDemoId } from '../api'
 import { buttonClass } from '../components/buttonClass'
+import { DemoChip } from '../components/DemoChip'
 import { ConfidenceMeter } from '../components/ConfidenceBadge'
 import { Spinner } from '../components/Spinner'
 import { StatusBadge } from '../components/StatusBadge'
@@ -132,6 +134,7 @@ export function DocumentsPage() {
                     <div className="flex items-center gap-2.5">
                       <FileText aria-hidden className="size-5 shrink-0 text-slate-400" />
                       <div className="min-w-0">
+                        <div className="flex items-center gap-1.5">
                         <Link
                           to={`/documents/${doc.id}`}
                           onClick={(e) => e.stopPropagation()}
@@ -140,6 +143,8 @@ export function DocumentsPage() {
                         >
                           {doc.fileName}
                         </Link>
+                        {isDemoId(doc.id) && <DemoChip />}
+                        </div>
                         {doc.lowConfidenceCount > 0 && (
                           <p className="truncate text-xs text-amber-700">
                             {doc.lowConfidenceCount} value{doc.lowConfidenceCount === 1 ? '' : 's'} below 85%
@@ -193,10 +198,15 @@ function EmptyState({ hasDocuments }: { hasDocuments: boolean }) {
         {hasDocuments ? 'Try another status or clear the search.' : 'Upload a PDF to start processing.'}
       </p>
       {!hasDocuments && (
-        <Link to="/upload" className={buttonClass('primary', 'md', 'mt-5')}>
-          <Upload aria-hidden className="size-4" />
-          Upload PDFs
-        </Link>
+        <div className="mt-5 flex flex-wrap justify-center gap-2">
+          <Link to="/upload" className={buttonClass('primary')}>
+            <Upload aria-hidden className="size-4" />
+            Upload PDFs
+          </Link>
+          <Link to="/demo" className={buttonClass('secondary')}>
+            Try the demo
+          </Link>
+        </div>
       )}
     </div>
   )

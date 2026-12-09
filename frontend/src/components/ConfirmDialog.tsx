@@ -8,12 +8,14 @@ interface ConfirmDialogProps {
   children?: ReactNode
   confirmLabel: string
   busy?: boolean
+  /** Red confirm button for destructive actions. */
+  danger?: boolean
   onConfirm: () => void
   onClose: () => void
 }
 
 /** Native <dialog>: focus trap, Escape to close, and backdrop come from the browser. */
-export function ConfirmDialog({ open, title, children, confirmLabel, busy, onConfirm, onClose }: ConfirmDialogProps) {
+export function ConfirmDialog({ open, title, children, confirmLabel, busy, danger, onConfirm, onClose }: ConfirmDialogProps) {
   const ref = useRef<HTMLDialogElement>(null)
 
   useEffect(() => {
@@ -37,7 +39,7 @@ export function ConfirmDialog({ open, title, children, confirmLabel, busy, onCon
         <Button onClick={onClose} disabled={busy}>
           Cancel
         </Button>
-        <Button variant="primary" onClick={onConfirm} disabled={busy}>
+        <Button variant={danger ? 'danger' : 'primary'} onClick={onConfirm} disabled={busy}>
           {busy && <Spinner className="size-3.5" />}
           {confirmLabel}
         </Button>

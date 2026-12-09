@@ -32,7 +32,8 @@ flowchart LR
 |---|---|
 | [`frontend/`](frontend/) | Review UI: React + TypeScript + Vite + Tailwind, with react-pdf for the viewer |
 | [`docs/api-contract.md`](docs/api-contract.md) | Endpoints and JSON shapes the backend must provide |
-| [`scripts/generate_mock_data.py`](scripts/generate_mock_data.py) | Builds the UI's mock data (with real bounding boxes) from the sample PDF |
+| [`scripts/generate_mock_data.py`](scripts/generate_mock_data.py) | Builds the demo data (with real bounding boxes) from the sample PDF |
+| [`scripts/demo/`](scripts/demo/) | HTML recreation of the synthetic bundle `TRN-CAP-0001`, plus the script that prints it to PDF and regenerates the demo data |
 | `backend/` | *Not started yet.* FastAPI + Document AI pipeline |
 
 ## Run the UI
@@ -45,7 +46,11 @@ npm install
 npm run dev        # http://localhost:5173
 ```
 
-By default the UI runs on **mock data**, so no backend is needed. It ships with the synthetic bundle `TRN-CAP-0001.pdf` (3 pages: tax invoice, packing list, house air waybill). Two values are set below 85% on purpose, so the review flow can be tested. Mock data resets when you reload the page.
+By default the UI runs on **mock data**, so no backend is needed. The mock backend starts empty and resets when you reload the page.
+
+**Demo tab:** open **Demo** and click **Run demo** to watch a synthetic 3-page trade bundle (`TRN-CAP-0001.pdf`: tax invoice, packing list, house air waybill) go through the pipeline in real time. Then open it in the review screen, where 164 values have bounding boxes and 2 are set below 85% on purpose.
+- Demo data is saved in your browser until you click **Delete demo data**.
+- It's never sent to the backend, so it also works when the real API is connected.
 
 To use a real backend, copy `frontend/.env.example` to `frontend/.env.local` and set:
 
@@ -62,14 +67,16 @@ npm run lint       # oxlint
 npm test           # unit tests (vitest)
 ```
 
-### Regenerating the mock data
+### Regenerating the demo data
 
 ```bash
 pip install -r scripts/requirements.txt
-python3 scripts/generate_mock_data.py path/to/TRN-CAP-0001.pdf --preview /tmp/boxes
+scripts/demo/build_demo_pdf.sh --preview /tmp/boxes
 ```
 
-This finds every value in the PDF's text layer and writes its real position to `frontend/src/api/mock/fixtures/trn-cap-0001.json`. With `--preview`, it also saves page images with the boxes drawn, so you can check them.
+This prints [`scripts/demo/trn-cap-0001.html`](scripts/demo/trn-cap-0001.html) to `frontend/public/samples/TRN-CAP-0001.pdf` with headless Chrome. It then finds every value in the PDF's text layer and writes its real position to `frontend/src/api/mock/fixtures/trn-cap-0001.json`. With `--preview`, it also saves page images with the boxes drawn, so you can check them. On Linux, point it at Chrome with `CHROME=google-chrome`.
+
+If you have the original `TRN-CAP-0001.pdf`, you can use it instead: `python3 scripts/generate_mock_data.py path/to/TRN-CAP-0001.pdf --preview /tmp/boxes`.
 
 ## Project tracking
 
