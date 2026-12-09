@@ -23,6 +23,9 @@ export function Layout() {
           <NavLink to="/documents" className={navClass}>
             Documents
           </NavLink>
+          <NavLink to="/demo" className={navClass}>
+            Demo
+          </NavLink>
         </nav>
         {isMockMode && (
           <span

@@ -1,10 +1,12 @@
 import { ArrowLeft, CircleCheck, RefreshCw, ScanSearch, TriangleAlert } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router'
+import { isDemoId } from '../../api'
 import type { DocumentDetail } from '../../api/types'
 import { Button } from '../../components/Button'
 import { ConfidenceMeter } from '../../components/ConfidenceBadge'
 import { ConfirmDialog } from '../../components/ConfirmDialog'
+import { DemoChip } from '../../components/DemoChip'
 import { PipelineSteps } from '../../components/PipelineSteps'
 import { StatusBadge } from '../../components/StatusBadge'
 import { useDocumentAction } from '../../hooks/queries'
@@ -54,6 +56,7 @@ export function ReviewHeader({ document: doc }: { document: DocumentDetail }) {
               <span className="shrink-0">
                 <StatusBadge status={doc.status} approved={approved} />
               </span>
+              {isDemoId(doc.id) && <DemoChip />}
             </div>
             <p className="truncate text-xs text-slate-500">
               {doc.pageCount ?? '—'} pages
