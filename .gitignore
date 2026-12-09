@@ -1,0 +1,30 @@
+# ---------------------------------------------------------------
+# This repository is PUBLIC. Never commit real customer or bank
+# documents. Only synthetic samples in frontend/public/samples/.
+# ---------------------------------------------------------------
+*.pdf
+!frontend/public/samples/*.pdf
+
+# Secrets / local config
+.env
+.env.*
+!.env.example
+*.key.json
+service-account*.json
+
+# Node
+node_modules/
+dist/
+*.log
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
