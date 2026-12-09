@@ -125,6 +125,10 @@ export function DemoPage() {
             </li>
             <li>Zoom in and out. The boxes stay on the text.</li>
             <li>
+              Switch the right panel to <b className="font-medium text-slate-800">JSON</b> to see the data extracted from each document. Copy it,
+              or download one document or the whole file.
+            </li>
+            <li>
               <b className="font-medium text-slate-800">Approve</b> to lock the document, or <b className="font-medium text-slate-800">Re-extract</b> to watch the
               pipeline run again.
             </li>

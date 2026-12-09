@@ -1,14 +1,20 @@
 import clsx from 'clsx'
+import { Braces, List } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
-import type { ExtractedField, SubDocument } from '../../api/types'
+import type { DocumentDetail, ExtractedField } from '../../api/types'
 import { ConfidenceBadge } from '../../components/ConfidenceBadge'
 import { fieldLevel, formatPercent, isLowConfidence } from '../../lib/confidence'
 import { groupBySection, subDocumentFields, unverifiedLowFields } from '../../lib/fields'
 import { FieldValue } from './FieldValue'
+import { JsonView, type JsonViewOptions } from './JsonView'
 import { LineItemsTable } from './LineItemsTable'
 
+export type PanelView = 'fields' | 'json'
+
 interface FieldsPanelProps {
-  subDocuments: SubDocument[]
+  document: DocumentDetail
+  view: PanelView
+  onViewChange: (view: PanelView) => void
   activeSubDocumentId: string
   onSubDocumentChange: (id: string) => void
   currentPage: number
@@ -24,7 +30,9 @@ interface FieldsPanelProps {
 }
 
 export function FieldsPanel({
-  subDocuments,
+  document: doc,
+  view,
+  onViewChange,
   activeSubDocumentId,
   onSubDocumentChange,
   currentPage,
@@ -38,18 +46,22 @@ export function FieldsPanel({
   onSave,
 }: FieldsPanelProps) {
   const [lowOnly, setLowOnly] = useState(false)
+  const [jsonOptions, setJsonOptions] = useState<JsonViewOptions>({ scope: 'document', detailed: false })
   const scrollRef = useRef<HTMLDivElement>(null)
+  const scrolledNonce = useRef<number | null>(null)
+  const subDocuments = doc.subDocuments
   const active = subDocuments.find((s) => s.id === activeSubDocumentId) ?? subDocuments[0]
 
   useEffect(() => {
-    if (!scrollRequest) return
+    if (!scrollRequest || view !== 'fields' || scrolledNonce.current === scrollRequest.nonce) return
     const frame = requestAnimationFrame(() => {
+      scrolledNonce.current = scrollRequest.nonce
       scrollRef.current
         ?.querySelector(`[data-field-id="${CSS.escape(scrollRequest.id)}"]`)
         ?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' })
     })
     return () => cancelAnimationFrame(frame)
-  }, [scrollRequest])
+  }, [scrollRequest, view])
 
   if (!active) return null
 
@@ -87,13 +99,37 @@ export function FieldsPanel({
         })}
       </div>
 
-      {/* Summary + filter */}
-      <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-slate-50 px-4 py-2 text-xs text-slate-600">
-        <span>
-          Page {active.pages.join(', ')} · classified {formatPercent(active.classifierConfidence)} · {refs.length} values ·
-          avg <span className="font-medium text-slate-800">{formatPercent(active.confidence)}</span>
-        </span>
-        <label className={clsx('flex items-center gap-1.5', lowCount === 0 ? 'opacity-50' : 'cursor-pointer')}>
+      {/* View switch, filter and summary */}
+      <div className="flex shrink-0 flex-wrap items-center justify-between gap-x-2 gap-y-1.5 border-b border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-600">
+        <div className="flex rounded-md bg-slate-200/70 p-0.5" role="radiogroup" aria-label="View">
+          {(
+            [
+              ['fields', 'Fields', List],
+              ['json', 'JSON', Braces],
+            ] as const
+          ).map(([value, label, Icon]) => (
+            <button
+              key={value}
+              role="radio"
+              aria-checked={view === value}
+              onClick={() => onViewChange(value)}
+              className={clsx(
+                'flex items-center gap-1 rounded px-2.5 py-1 font-medium transition-colors',
+                view === value ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-800',
+              )}
+            >
+              <Icon aria-hidden className="size-3.5" />
+              {label}
+            </button>
+          ))}
+        </div>
+        <label
+          className={clsx(
+            'flex items-center gap-1.5',
+            view === 'json' && 'invisible',
+            lowCount === 0 ? 'opacity-50' : 'cursor-pointer',
+          )}
+        >
           <input
             type="checkbox"
             checked={lowOnly}
@@ -103,8 +139,15 @@ export function FieldsPanel({
           />
           Only below 85% ({lowCount})
         </label>
+        <p className="w-full px-1 text-[11px] text-slate-500">
+          Page {active.pages.join(', ')} · classified {formatPercent(active.classifierConfidence)} · {refs.length} values ·
+          avg <span className="font-medium text-slate-700">{formatPercent(active.confidence)}</span>
+        </p>
       </div>
 
+      {view === 'json' ? (
+        <JsonView doc={doc} subDocument={active} options={jsonOptions} onOptionsChange={setJsonOptions} />
+      ) : (
       <div ref={scrollRef} className="min-h-0 flex-1 overflow-y-auto px-3 py-3">
         {sections.map(({ section, fields: list }) => (
           <section key={section} className="mb-4">
@@ -155,6 +198,7 @@ export function FieldsPanel({
           <p className="py-8 text-center text-sm text-slate-500">No values below 85% in this document.</p>
         )}
       </div>
+      )}
     </div>
   )
 }

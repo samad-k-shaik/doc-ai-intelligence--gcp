@@ -6,7 +6,7 @@ import type { DocumentDetail, ExtractedField } from '../api/types'
 import { buttonClass } from '../components/buttonClass'
 import { PipelineSteps } from '../components/PipelineSteps'
 import { Spinner } from '../components/Spinner'
-import { FieldsPanel } from '../features/review/FieldsPanel'
+import { FieldsPanel, type PanelView } from '../features/review/FieldsPanel'
 import { PdfViewer, type ViewerBox } from '../features/review/PdfViewer'
 import { ReviewHeader } from '../features/review/ReviewHeader'
 import { useDocument, usePdfUrl, useUpdateField } from '../hooks/queries'
@@ -47,6 +47,7 @@ function Review({ document: doc }: { document: DocumentDetail }) {
   const [activeSubDocumentId, setActiveSubDocumentId] = useState<string | null>(null)
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [hoverId, setHoverId] = useState<string | null>(null)
+  const [panelView, setPanelView] = useState<PanelView>('fields')
   const [focusRequest, setFocusRequest] = useState<{ id: string; nonce: number } | null>(null)
   const [scrollRequest, setScrollRequest] = useState<{ id: string; nonce: number } | null>(null)
 
@@ -106,6 +107,7 @@ function Review({ document: doc }: { document: DocumentDetail }) {
   /** Box clicked on the PDF → show its value in the panel. */
   const selectFromBox = (fieldId: string) => {
     setSelectedId(fieldId)
+    setPanelView('fields') // show the value, even if the JSON view was open
     const ref = refById.get(fieldId)
     if (ref) setActiveSubDocumentId(ref.subDocument.id)
     setScrollRequest((r) => ({ id: fieldId, nonce: (r?.nonce ?? 0) + 1 }))
@@ -165,7 +167,9 @@ function Review({ document: doc }: { document: DocumentDetail }) {
           ) : (
             <div className={processing ? 'pointer-events-none flex min-h-0 flex-1 flex-col opacity-50' : 'flex min-h-0 flex-1 flex-col'}>
               <FieldsPanel
-                subDocuments={doc.subDocuments}
+                document={doc}
+                view={panelView}
+                onViewChange={setPanelView}
                 activeSubDocumentId={activeId}
                 onSubDocumentChange={changeSubDocument}
                 currentPage={page}

@@ -52,6 +52,8 @@ By default the UI runs on **mock data**, so no backend is needed. The mock backe
 - Demo data is saved in your browser until you click **Delete demo data**.
 - It's never sent to the backend, so it also works when the real API is connected.
 
+**JSON view:** in the review screen, switch the right-hand panel from **Fields** to **JSON** to see the data extracted from each document (tax invoice, packing list, air waybill) or from the whole file. Your corrections are included. Tick **Confidence & boxes** to add each value's score, page and position. You can **Copy** it or **Download** it as `.json`.
+
 To use a real backend, copy `frontend/.env.example` to `frontend/.env.local` and set:
 
 ```bash
