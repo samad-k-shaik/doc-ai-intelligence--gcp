@@ -1,0 +1,541 @@
+<!doctype html>
+<!--
+  Recreation of the synthetic reference bundle TRN-CAP-0001 (fictional companies,
+  not a real transaction). Printed to PDF by build_demo_pdf.sh for the UI demo.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>TRN-CAP-0001 (demo recreation)</title>
+    <style>
+      @page { size: A4; margin: 0; }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; }
+      body {
+        color: #111;
+        font-variant-ligatures: none;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .page { position: relative; width: 210mm; height: 297mm; overflow: hidden; break-after: page; }
+      .page:last-child { break-after: auto; }
+      .serif { font-family: "Times New Roman", Times, serif; font-size: 8.5pt; }
+      .sans { font-family: Arial, Helvetica, sans-serif; font-size: 8pt; }
+      .mono { font-family: "Courier New", Courier, monospace; }
+      .frame { position: absolute; left: 7mm; right: 6.5mm; top: 6.5mm; bottom: 5mm; border: 0.8pt solid #222; }
+      .watermark { position: absolute; bottom: 1.3mm; left: 0; right: 0; text-align: center; font: 5pt Arial, sans-serif; color: #9a9a9a; }
+      .maroon { color: #7a1f2b; }
+      .purple { color: #4a1d96; }
+      b, .b { font-weight: bold; }
+      .small { font-size: 7pt; }
+      .right { text-align: right; }
+      .center { text-align: center; }
+      .nowrap { white-space: nowrap; }
+      table { border-collapse: collapse; width: 100%; }
+      td, th { vertical-align: top; }
+
+      /* ---- Celestra pages (1, 2) ---- */
+      .topbar { display: flex; align-items: center; justify-content: space-between; height: 9mm; padding: 0 2.5mm; border-bottom: 0.8pt solid #222; }
+      .topbar .gst { font-weight: bold; font-size: 9pt; }
+      .topbar .title { font-weight: bold; font-size: 16pt; letter-spacing: 0.2pt; }
+      .topbar .copy { border: 0.7pt solid #222; padding: 0.6mm 2mm; font-size: 7pt; }
+      .brand { position: relative; height: 24mm; border-bottom: 0.8pt solid #222; text-align: center; padding-top: 2.2mm; }
+      .brand .name { font-size: 19pt; font-weight: bold; letter-spacing: 0.3pt; }
+      .brand .line { font-size: 7.6pt; line-height: 1.35; }
+      .brand .logo { position: absolute; left: 4mm; top: 4mm; width: 15mm; height: 15mm; }
+      .brand .qr { position: absolute; right: 4mm; top: 2.5mm; width: 18mm; height: 18mm; }
+      .irn { font-size: 7pt; padding: 1mm 2mm 1.5mm; line-height: 1.4; }
+      .inner { padding: 0 2mm; }
+      .boxed { border: 0.8pt solid #222; }
+      .kv td { padding: 0.75mm 1.8mm; font-size: 8.3pt; }
+      .kv td.k { width: 34mm; white-space: nowrap; }
+      .kv td.v { font-weight: bold; }
+      .kv td.split { border-left: 0.8pt solid #222; }
+      .parties td { width: 50%; padding: 1.2mm 1.8mm 2mm; line-height: 1.32; }
+      .parties td + td { border-left: 0.8pt solid #222; }
+      .items { margin-top: 2.4mm; font-size: 8pt; }
+      .items th { background: #f3ece0; font-weight: bold; padding: 1.6mm 1mm; border: 0.7pt solid #222; vertical-align: middle; }
+      .items td { border-left: 0.7pt solid #222; border-right: 0.7pt solid #222; border-bottom: 0.5pt solid #888; padding: 1.4mm 1.4mm; vertical-align: middle; height: 12mm; }
+      .items td.desc { vertical-align: top; white-space: nowrap; line-height: 1.25; }
+      .items td.desc .pn { font-size: 6.5pt; }
+      .items tr.total td { background: #f3ece0; font-weight: bold; height: auto; padding: 1.3mm 1.4mm; border: 0.7pt solid #222; }
+      .pair { display: flex; gap: 3mm; margin-top: 2.4mm; }
+      .pair > .boxed { padding: 1.6mm 2mm; }
+      .words { flex: 1; }
+      .totals { width: 76mm; padding: 0 !important; }
+      .totals td { padding: 1.1mm 2mm; border-bottom: 0.5pt solid #888; }
+      .totals tr:last-child td { border-bottom: 0; font-weight: bold; font-size: 10.5pt; border-top: 0.8pt solid #222; }
+      .bank { flex: 1; line-height: 1.38; }
+      .sign { flex: 1; position: relative; height: 22mm; }
+      .sign .who { font-weight: bold; }
+      .sign svg { position: absolute; left: 22mm; top: 7mm; width: 38mm; height: 10mm; }
+      .sign .as { position: absolute; right: 2mm; bottom: 1.5mm; }
+      .decl { font-size: 7.4pt; line-height: 1.4; margin: 2.2mm 0 0.8mm; }
+      .foot { display: flex; justify-content: space-between; font-size: 7.4pt; color: #555; }
+
+      .grid td { border: 0.8pt solid #222; padding: 1.1mm 1.6mm 1.5mm; line-height: 1.3; }
+      .grid .lbl { font-size: 6.8pt; font-weight: bold; display: block; }
+      .pkgs { margin-top: 2.6mm; font-size: 8pt; }
+      .pkgs th { background: #f3ece0; padding: 1.5mm 1mm; border: 0.7pt solid #222; vertical-align: middle; }
+      .pkgs td { border: 0.7pt solid #222; padding: 1.2mm 1.4mm; vertical-align: middle; height: 10mm; }
+      .pkgs td.desc { white-space: nowrap; line-height: 1.2; }
+      .pkgs td.desc .pn { font-size: 6.5pt; }
+      .pkgs tr.total td { background: #f3ece0; font-weight: bold; height: auto; }
+      .summary { display: flex; margin-top: 3mm; }
+      .summary > div { flex: 1; border: 0.8pt solid #222; padding: 1.4mm 2mm 2mm; line-height: 1.35; }
+      .summary > div + div { border-left: 0; }
+      .marks { font-size: 7.4pt; font-weight: bold; line-height: 1.3; }
+
+      /* ---- Air waybill page (3) ---- */
+      .awb { padding: 8mm 7mm 0; }
+      .awb .head { display: flex; justify-content: space-between; align-items: flex-start; }
+      .awb .logo { width: 13mm; height: 13mm; border-radius: 2mm; background: #4a1d96; color: #fff; font: bold 14pt Arial, sans-serif; display: flex; align-items: center; justify-content: center; margin-right: 3mm; }
+      .awb .fwd { font-size: 13pt; font-weight: bold; }
+      .awb .sub { font-size: 7pt; line-height: 1.35; }
+      .awb .doc { font-size: 17pt; font-weight: bold; text-align: right; }
+      .awb .cells { margin-top: 5mm; }
+      .awb .cells td { border: 0.7pt solid #222; padding: 1mm 1.6mm 1.6mm; line-height: 1.3; font-size: 8pt; }
+      .awb .lbl { font-size: 6.2pt; display: block; margin-bottom: 0.3mm; }
+      .awb .big { font-size: 12.5pt; font-weight: bold; }
+      .awb .cargo { margin-top: 3.5mm; }
+      .awb .cargo th, .awb .charges th { background: #4a1d96; color: #fff; text-align: left; padding: 1.6mm 1.6mm; font-size: 7.6pt; border: 0.7pt solid #222; }
+      .awb .cargo td { border: 0.7pt solid #222; padding: 1.8mm 1.6mm; font-size: 8pt; line-height: 1.3; }
+      .awb .cargo tr.total td { font-weight: bold; }
+      .awb .lower { display: flex; gap: 4mm; margin-top: 4mm; align-items: flex-start; }
+      .awb .charges { flex: 1; }
+      .awb .charges td { border: 0.7pt solid #222; padding: 1.1mm 1.6mm; font-size: 8pt; }
+      .awb .charges tr.total td { font-weight: bold; }
+      .awb .declared { width: 48mm; border: 0.7pt solid #222; font-size: 8pt; }
+      .awb .declared div { padding: 1.2mm 1.6mm 5mm; }
+      .awb .declared div + div { border-top: 0.7pt solid #222; }
+      .awb .handling { margin-top: 4mm; border: 0.7pt solid #222; padding: 1.2mm 1.6mm; font-size: 7.6pt; line-height: 1.35; }
+      .awb .terms { margin-top: 2.5mm; font-size: 5.8pt; color: #666; line-height: 1.4; }
+      .awb .sigs { display: flex; justify-content: space-between; margin-top: 9mm; font-size: 7pt; }
+      .awb .sigs > div { width: 47%; }
+      .awb .sigs svg { width: 34mm; height: 10mm; display: block; }
+      .awb .sigs .ln { border-top: 0.7pt solid #222; padding-top: 1mm; }
+      .awb .barcode { display: block; margin: 4mm 0 0 auto; width: 52mm; height: 11mm; }
+    </style>
+  </head>
+  <body>
+    <!-- ======================= Page 1: Tax invoice ======================= -->
+    <section class="page serif">
+      <div class="frame">
+        <div class="topbar">
+          <span class="gst">GSTIN: 33AAHCC4821L1Z7</span>
+          <span class="title maroon">TAX INVOICE</span>
+          <span class="copy">ORIGINAL FOR RECIPIENT</span>
+        </div>
+        <div class="brand">
+          <svg class="logo" viewBox="0 0 40 40" data-logo></svg>
+          <div class="name maroon">CELESTRA ASSEMBLY PRIVATE LIMITED</div>
+          <div class="line">Plot No. B-14, SIPCOT Industrial Park, Sriperumbudur, Kancheepuram District, Tamil Nadu 602105, India</div>
+          <div class="line">CIN: U31909TN2012PTC086421 | PAN: AAHCC4821L | IEC: 0412087345</div>
+          <div class="line">Tel: +91 44 5550 7841 | Email: accounts@celestra.example | Web: www.celestra.example</div>
+          <svg class="qr" viewBox="0 0 100 100" data-qr="7"></svg>
+        </div>
+        <div class="irn">
+          IRN: f46d58a7c3ebe1981c04a615122068d3142b9737fe8b230630b6a631d4d5befd<br />
+          Ack No.: 936911419088217 &nbsp; Ack Date: 20-Jan-2026
+        </div>
+        <div class="inner">
+          <table class="boxed kv">
+            <tr><td class="k">Invoice No.</td><td class="v">: CAP/2025-26/0727</td><td class="k split">Transport Mode</td><td class="v">: Air</td></tr>
+            <tr><td class="k">Invoice Date</td><td class="v">: 20-Jan-2026</td><td class="k split">Flight No.</td><td class="v">: FK3184</td></tr>
+            <tr><td class="k">Reverse Charge (Y/N)</td><td class="v">: N</td><td class="k split">AWB / HAWB No.</td><td class="v">: CAF/MAA/26/28641</td></tr>
+            <tr><td class="k">State</td><td class="v">: Tamil Nadu &nbsp; State Code: 33</td><td class="k split">Date of Supply</td><td class="v">: 22-Jan-2026</td></tr>
+            <tr><td class="k">Buyer's Order No.</td><td class="v">: VSS/PO/261613</td><td class="k split">Place of Supply</td><td class="v">: Karnataka (29)</td></tr>
+            <tr><td class="k">Order Date</td><td class="v">: 22-Dec-2025</td><td class="k split">E-Way Bill No.</td><td class="v">: 175693676751</td></tr>
+          </table>
+          <table class="boxed parties" style="border-top: 0">
+            <tr>
+              <td>
+                <b>Details of Receiver (Billed to)</b><br />
+                <b>Vayu Smart Systems Pvt. Ltd.</b><br />
+                Plot 42, Electronic City Phase II<br />
+                Bengaluru, Karnataka 560100<br />
+                India<br />
+                GSTIN: 29AAGCV5521K1Z3<br />
+                State: Karnataka &nbsp; Code: 29
+              </td>
+              <td>
+                <b>Details of Consignee (Shipped to)</b><br />
+                <b>Vayu Smart Systems Pvt. Ltd.</b><br />
+                Plot 42, Electronic City Phase II<br />
+                Bengaluru, Karnataka 560100<br />
+                India<br />
+                Contact: Arjun Menon &nbsp; +91 80 5550 3392
+              </td>
+            </tr>
+          </table>
+
+          <table class="items">
+            <thead>
+              <tr>
+                <th style="width: 9mm">S.No.</th>
+                <th style="width: 47mm">Description of Goods</th>
+                <th style="width: 16mm">HSN</th>
+                <th style="width: 13mm">Qty</th>
+                <th style="width: 11mm">UOM</th>
+                <th style="width: 17mm">Rate</th>
+                <th style="width: 21mm">Taxable Value</th>
+                <th style="width: 10mm">IGST<br />%</th>
+                <th style="width: 19mm">IGST Amt</th>
+                <th>Total</th>
+              </tr>
+            </thead>
+            <tbody data-invoice-rows></tbody>
+            <tr class="total">
+              <td></td><td>Total</td><td></td><td class="right">5,900</td><td></td><td></td>
+              <td class="right">1,01,82,848.50</td><td></td><td class="right">18,32,912.73</td><td class="right">1,20,15,761.23</td>
+            </tr>
+          </table>
+
+          <div class="pair">
+            <div class="boxed words">
+              <b>Amount Chargeable (in words):</b><br />
+              <b class="maroon nowrap">Rupees One Crore Twenty Lakh Fifteen Thousand Seven Hundred Sixty One Only</b>
+            </div>
+            <table class="boxed totals">
+              <tr><td>Total Taxable Value</td><td class="right">1,01,82,848.50</td></tr>
+              <tr><td>Add: IGST @ 18%</td><td class="right">18,32,912.73</td></tr>
+              <tr><td>Round Off</td><td class="right">-0.23</td></tr>
+              <tr><td class="maroon">Grand Total (INR)</td><td class="right">Rs. 1,20,15,761.00</td></tr>
+            </table>
+          </div>
+
+          <div class="pair">
+            <div class="boxed bank">
+              <b>Bank Details</b><br />
+              Bank Name: Coromandel Mercantile Bank Ltd.<br />
+              A/c No.: 50200071548263<br />
+              IFSC: CMBL0000417 &nbsp; SWIFT: CMBLINBBMAA<br />
+              Branch: Guindy Industrial Estate, Chennai
+            </div>
+            <div class="boxed sign">
+              <span class="who">For CELESTRA ASSEMBLY PRIVATE LIMITED</span>
+              <svg viewBox="0 0 120 30" data-sign="1"></svg>
+              <span class="as">Authorised Signatory</span>
+            </div>
+          </div>
+
+          <p class="decl">
+            <b>Declaration:</b> We declare that this invoice shows the actual price of the goods described and that all
+            particulars are true and correct. Payment terms: 45 days from date of invoice<br />
+            (due 06-Mar-2026). Delivery terms: EXW Sriperumbudur. Interest @ 18% p.a. will be charged on overdue payments.
+          </p>
+          <div class="foot"><span>Subject to Chennai Jurisdiction</span><span>This is a computer generated invoice</span></div>
+        </div>
+      </div>
+      <div class="watermark">Synthetic document generated for AI/ML training - fictional companies - not a real transaction · recreated for UI demo</div>
+    </section>
+
+    <!-- ======================= Page 2: Packing list ======================= -->
+    <section class="page serif">
+      <div class="frame">
+        <div class="topbar">
+          <span class="gst">GSTIN: 33AAHCC4821L1Z7</span>
+          <span class="title maroon">PACKING LIST</span>
+          <span class="copy">EXPORTER'S COPY</span>
+        </div>
+        <div class="brand">
+          <svg class="logo" viewBox="0 0 40 40" data-logo></svg>
+          <div class="name maroon">CELESTRA ASSEMBLY PRIVATE LIMITED</div>
+          <div class="line">Plot No. B-14, SIPCOT Industrial Park, Sriperumbudur, Kancheepuram District, Tamil Nadu 602105, India</div>
+          <div class="line">CIN: U31909TN2012PTC086421 | PAN: AAHCC4821L | IEC: 0412087345</div>
+          <div class="line">Tel: +91 44 5550 7841 | Email: accounts@celestra.example | Web: www.celestra.example</div>
+        </div>
+        <div class="inner" style="padding-top: 3mm">
+          <table class="grid">
+            <tr>
+              <td rowspan="2" style="width: 50%">
+                <span class="lbl">Exporter</span>
+                <b>Celestra Assembly Private Limited</b><br />
+                Plot No. B-14, SIPCOT Industrial Park<br />
+                Sriperumbudur, Kancheepuram District<br />
+                Tamil Nadu 602105, India<br />
+                IEC: 0412087345 &nbsp; GSTIN: 33AAHCC4821L1Z7
+              </td>
+              <td style="width: 25%"><span class="lbl">Invoice No. &amp; Date</span>CAP/2025-26/0727<br />20-Jan-2026</td>
+              <td><span class="lbl">Exporter's Ref. (P/L No.)</span>CAP/PL/2025-26/0727<br />22-Jan-2026</td>
+            </tr>
+            <tr>
+              <td colspan="2"><span class="lbl">Buyer's Order No. &amp; Date</span>VSS/PO/261613 &nbsp;dt. 22-Dec-2025</td>
+            </tr>
+            <tr>
+              <td style="height: 31mm">
+                <span class="lbl">Consignee</span>
+                <b>Vayu Smart Systems Pvt. Ltd.</b><br />
+                Plot 42, Electronic City Phase II<br />
+                Bengaluru, Karnataka 560100<br />
+                India<br />
+                Contact: Arjun Menon &nbsp; +91 80 5550 3392
+              </td>
+              <td colspan="2"><span class="lbl">Buyer (if other than Consignee)</span><b>SAME AS CONSIGNEE</b></td>
+            </tr>
+          </table>
+          <table class="grid" style="margin-top: -0.8pt">
+            <tr>
+              <td style="width: 25%"><span class="lbl">Pre-carriage by</span>Road</td>
+              <td style="width: 25%"><span class="lbl">Place of Receipt by Pre-carrier</span>Sriperumbudur</td>
+              <td style="width: 25%"><span class="lbl">Country of Origin of Goods</span>India</td>
+              <td><span class="lbl">Country of Final Destination</span>India</td>
+            </tr>
+            <tr>
+              <td><span class="lbl">Vessel / Flight No.</span>FK3184 / 23-Jan-2026</td>
+              <td><span class="lbl">Port of Loading</span>CHENNAI, INDIA (MAA)</td>
+              <td><span class="lbl">Port of Discharge</span>BENGALURU, INDIA (BLR)</td>
+              <td><span class="lbl">Terms of Delivery</span>EXW Sriperumbudur</td>
+            </tr>
+          </table>
+
+          <table class="pkgs">
+            <thead>
+              <tr>
+                <th style="width: 22mm">Marks &amp; Nos.</th>
+                <th style="width: 23mm">No. &amp; Kind of Pkgs</th>
+                <th style="width: 62mm">Description of Goods</th>
+                <th style="width: 21mm">Quantity</th>
+                <th style="width: 19mm">Net Wt (kg)</th>
+                <th style="width: 21mm">Gross Wt (kg)</th>
+                <th>Dimensions (cm)</th>
+              </tr>
+            </thead>
+            <tbody data-packing-rows></tbody>
+            <tr class="total">
+              <td class="center">Total</td><td class="center">109 Boxes</td><td></td>
+              <td class="right">5,900</td><td class="right">1,751.80</td><td class="right">1,893.20</td><td></td>
+            </tr>
+          </table>
+
+          <div class="summary">
+            <div>
+              <b>Package Summary</b><br />
+              Total No. of Packages: 109 Corrugated Boxes<br />
+              Total Net Weight: 1,751.80 kg<br />
+              Total Gross Weight: 1,893.20 kg<br />
+              Total Volume: 9.032 CBM
+            </div>
+            <div>
+              <b>Shipping Marks</b>
+              <div class="mono marks">
+                VAYU SMART SYSTEMS PVT. LTD.<br />PO NO.: VSS/PO/261613<br />DEST.: BENGALURU<br />C/NO. 1-109<br />MADE IN INDIA
+              </div>
+            </div>
+          </div>
+
+          <p class="decl"><b>Declaration:</b> We declare that the particulars given above are true and correct and that the goods are packed as per export packing standards.</p>
+          <div style="position: relative; height: 30mm">
+            <b style="position: absolute; right: 0; top: 2mm">For CELESTRA ASSEMBLY PRIVATE LIMITED</b>
+            <svg style="position: absolute; right: 18mm; top: 9mm; width: 34mm; height: 10mm" viewBox="0 0 120 30" data-sign="2"></svg>
+            <span style="position: absolute; left: 0; bottom: 4mm; color: #555">Packed by: S. Arumugam</span>
+            <span style="position: absolute; right: 0; bottom: 4mm">Authorised Signatory</span>
+          </div>
+        </div>
+      </div>
+      <div class="watermark">Synthetic document generated for AI/ML training - fictional companies - not a real transaction · recreated for UI demo</div>
+    </section>
+
+    <!-- ======================= Page 3: House air waybill ======================= -->
+    <section class="page sans">
+      <div class="awb">
+        <div class="head">
+          <div style="display: flex">
+            <div class="logo">CA</div>
+            <div>
+              <div class="fwd purple">Coromandel Air Freight Pvt. Ltd.</div>
+              <div class="sub">No. 12, Cargo Complex Road, Meenambakkam, Chennai 600027, India</div>
+              <div class="sub" style="color: #777">Tel +91 44 5550 2291 · IATA Cargo Agent 14-3 0931/0017 · Custom Broker Lic. No. R-11/CHN/2014</div>
+            </div>
+          </div>
+          <div>
+            <div class="doc purple">HOUSE AIR WAYBILL</div>
+            <div class="sub right">Not negotiable - Original 3 (for shipper)</div>
+          </div>
+        </div>
+
+        <table class="cells">
+          <tr>
+            <td rowspan="2" style="width: 55%">
+              <span class="lbl">Shipper (name and address)</span>
+              <b>Celestra Assembly Private Limited</b><br />
+              Plot No. B-14, SIPCOT Industrial Park<br />
+              Sriperumbudur, Kancheepuram District<br />
+              Tamil Nadu 602105, India<br />
+              TEL +91 44 5550 7841
+            </td>
+            <td><span class="lbl">HAWB No.</span><span class="big">CAF/MAA/26/28641</span></td>
+          </tr>
+          <tr>
+            <td><span class="lbl">MAWB No. (Formosa Skyline Cargo Airlines)</span><span class="big">659-17646160</span></td>
+          </tr>
+          <tr>
+            <td style="height: 26mm">
+              <span class="lbl">Consignee (name and address)</span>
+              <b>Vayu Smart Systems Pvt. Ltd.</b><br />
+              Plot 42, Electronic City Phase II<br />
+              Bengaluru, Karnataka 560100<br />
+              India<br />
+              ATTN Arjun Menon &nbsp;TEL +91 80 5550 3392
+            </td>
+            <td><span class="lbl">Notify party</span>SAME AS CONSIGNEE</td>
+          </tr>
+        </table>
+        <table class="cells" style="margin-top: -0.7pt">
+          <tr>
+            <td style="width: 25%"><span class="lbl">Place of receipt</span>SRIPERUMBUDUR</td>
+            <td style="width: 25%"><span class="lbl">Airport of departure</span>CHENNAI (MAA)</td>
+            <td style="width: 25%"><span class="lbl">Airport of destination</span>BENGALURU (BLR)</td>
+            <td><span class="lbl">Final destination</span>BENGALURU, KARNATAKA 560100</td>
+          </tr>
+          <tr>
+            <td><span class="lbl">Flight / date (1st leg)</span>FK3184 / 23 Jan 2026 &nbsp;MAA-BLR</td>
+            <td><span class="lbl">Flight / date (2nd leg)</span>-</td>
+            <td><span class="lbl">Incoterms</span>EXW Sriperumbudur</td>
+            <td><span class="lbl">Freight</span>PREPAID</td>
+          </tr>
+        </table>
+
+        <table class="cargo">
+          <tr>
+            <th style="width: 38mm">Marks and numbers</th>
+            <th style="width: 10mm">Pcs</th>
+            <th style="width: 12mm">Kind</th>
+            <th>Description of goods</th>
+            <th style="width: 18mm">Gross wt (kg)</th>
+            <th style="width: 21mm">Chargeable wt (kg)</th>
+            <th style="width: 15mm">Volume (m³)</th>
+          </tr>
+          <tr>
+            <td class="mono" style="font-size: 6.8pt">VAYU SMART SYSTEMS PVT.<br />LTD.<br />PO NO.: VSS/PO/261613<br />DEST.: BENGALURU<br />C/NO. 1-109<br />MADE IN INDIA</td>
+            <td class="right">109</td>
+            <td>CTNS</td>
+            <td class="nowrap">
+              ELECTRONIC ASSEMBLIES (PCBA) AND POWER<br />SUPPLIES<br />AS PER COMMERCIAL INVOICE<br />CAP/2025-26/0727<br />PO VSS/PO/261613<br />
+              28 CTN 55x45x30 CM<br />30 CTN 55x45x40 CM<br />43 CTN 55x40x35 CM<br />8 CTN 60x40x35 CM
+            </td>
+            <td class="right">1,893.2</td>
+            <td class="right">1,893.5</td>
+            <td class="right">9.032</td>
+          </tr>
+          <tr class="total">
+            <td>TOTAL</td><td class="right">109</td><td></td><td></td><td class="right">1,893.2</td><td class="right">1,893.5</td><td></td>
+          </tr>
+        </table>
+
+        <div class="lower">
+          <table class="charges">
+            <tr><th>Charge</th><th>Rate</th><th>Prepaid (INR)</th><th>Collect (INR)</th></tr>
+            <tr><td>Air freight</td><td>1,893.5 kg x 385.94</td><td class="right">7,30,777.39</td><td></td></tr>
+            <tr><td>Terminal handling</td><td>HDL</td><td class="right">47,310.56</td><td></td></tr>
+            <tr><td>Export customs clearance</td><td>CUS</td><td class="right">6,315.00</td><td></td></tr>
+            <tr><td>Documentation fee</td><td>DOC</td><td class="right">2,526.00</td><td></td></tr>
+            <tr class="total"><td>TOTAL</td><td></td><td class="right">7,86,928.95</td><td></td></tr>
+          </table>
+          <div class="declared">
+            <div><span class="lbl">Declared value for carriage</span>NVD</div>
+            <div><span class="lbl">Declared value for customs</span>INR 1,20,15,761.00</div>
+          </div>
+        </div>
+
+        <div class="handling">
+          <span class="lbl">Handling information</span>
+          NOTIFY: ARJUN MENON TEL +91 80 5550 3392<br />
+          DOCS ATTACHED: COMMERCIAL INVOICE, PACKING LIST
+        </div>
+        <p class="terms">
+          Received by the forwarder in apparent good order and condition unless otherwise noted, for forwarding by air to the airport of
+          destination. This House Air Waybill is issued subject to the forwarder's standard trading conditions, copies of which are available
+          on request. Liability for loss or damage is limited as set out in those conditions and in the applicable international convention.
+          This document is not negotiable.
+        </p>
+        <div class="sigs">
+          <div><svg viewBox="0 0 120 30" data-sign="3"></svg><div class="ln">Signature of shipper or his agent</div></div>
+          <div><svg viewBox="0 0 120 30" data-sign="4" style="margin-left: 8mm"></svg><div class="ln">Issued at CHENNAI on 23 Jan 2026 by Coromandel Air Freight Pvt. Ltd., as agent for the carrier</div></div>
+        </div>
+        <svg class="barcode" viewBox="0 0 200 40" data-barcode></svg>
+      </div>
+      <div class="watermark">Synthetic document generated for AI/ML training - fictional companies - not a real transaction · recreated for UI demo</div>
+    </section>
+
+    <script>
+      // Table rows (kept as data so the values are easy to compare with the reference).
+      const invoiceRows = [
+        ['1', 'Telecom Power Rectifier 2 kW,', 'hot-swap', 'CAP-TPR-2K', '85044010', '220', '10,327.45', '22,72,039.00', '4,08,967.02', '26,81,006.02'],
+        ['2', 'Set-Top Box Main Board,', 'DVB-S2', 'CAP-STB-MB2', '85291099', '2,150', '1,343.96', '28,89,514.00', '5,20,112.52', '34,09,626.52'],
+        ['3', 'LED Lighting Driver 100W,', '0-10V dimming', 'CAP-LED-100W', '85044090', '2,550', '950.73', '24,24,361.50', '4,36,385.07', '28,60,746.57'],
+        ['4', 'EV Charger Control Board 22 kW,', 'OCPP 2.0', 'CAP-EVC-CB22', '85371000', '230', '6,471.55', '14,88,456.50', '2,67,922.17', '17,56,378.67'],
+        ['5', 'Smart Energy Meter PCBA,', '1-Phase, 220V', 'CAP-SMB-1P220', '90289090', '750', '1,477.97', '11,08,477.50', '1,99,525.95', '13,08,003.45'],
+      ]
+      document.querySelector('[data-invoice-rows]').innerHTML = invoiceRows
+        .map(([n, d1, d2, pn, hsn, qty, rate, taxable, igst, total]) => `
+          <tr>
+            <td class="center">${n}</td>
+            <td class="desc">${d1}<br>${d2}<br><span class="pn">P/N ${pn}</span></td>
+            <td class="center">${hsn}</td><td class="right">${qty}</td><td class="center">NOS</td>
+            <td class="right">${rate}</td><td class="right">${taxable}</td><td class="center">18%</td>
+            <td class="right">${igst}</td><td class="right">${total}</td>
+          </tr>`)
+        .join('')
+
+      const packingRows = [
+        ['C/No. 1-28', '28', 'Telecom Power Rectifier 2 kW, hot-swap', 'CAP-TPR-2K', '220 NOS', '484.00', '528.80', '55x45x30'],
+        ['C/No. 29-50', '22', 'Set-Top Box Main Board, DVB-S2', 'CAP-STB-MB2', '2,150 NOS', '236.50', '260.70', '55x45x40'],
+        ['C/No. 51-93', '43', 'LED Lighting Driver 100W, 0-10V dimming', 'CAP-LED-100W', '2,550 NOS', '892.50', '944.10', '55x40x35'],
+        ['C/No. 94-101', '8', 'EV Charger Control Board 22 kW, OCPP 2.0', 'CAP-EVC-CB22', '230 NOS', '71.30', '82.50', '60x40x35'],
+        ['C/No. 102-109', '8', 'Smart Energy Meter PCBA, 1-Phase, 220V', 'CAP-SMB-1P220', '750 NOS', '67.50', '77.10', '55x45x40'],
+      ]
+      document.querySelector('[data-packing-rows]').innerHTML = packingRows
+        .map(([marks, pkgs, desc, pn, qty, net, gross, dims]) => `
+          <tr>
+            <td class="center">${marks}</td>
+            <td class="center">${pkgs} Corrugated<br>Boxes</td>
+            <td class="desc">${desc}<br><span class="pn">P/N ${pn}</span></td>
+            <td class="right">${qty}</td><td class="right">${net}</td><td class="right">${gross}</td><td class="center">${dims}</td>
+          </tr>`)
+        .join('')
+
+      // Decorations: logo, QR-like code, signatures, barcode (shapes only, no text).
+      let seed = 20260120
+      const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648
+
+      document.querySelectorAll('[data-logo]').forEach((svg) => {
+        let rays = ''
+        for (let i = 0; i < 12; i++) {
+          const a = (i * Math.PI) / 6
+          rays += `<line x1="${20 + Math.cos(a) * 12}" y1="${20 + Math.sin(a) * 12}" x2="${20 + Math.cos(a) * 18}" y2="${20 + Math.sin(a) * 18}" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/>`
+        }
+        svg.innerHTML = `${rays}<circle cx="20" cy="20" r="9.5" fill="#7a1f2b"/><path d="M24 16.5a5.5 5.5 0 1 0 0 7" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>`
+      })
+
+      document.querySelectorAll('[data-qr]').forEach((svg) => {
+        const n = 25, c = 100 / n
+        const finder = (x, y) => `<rect x="${x * c}" y="${y * c}" width="${7 * c}" height="${7 * c}" fill="#111"/><rect x="${(x + 1) * c}" y="${(y + 1) * c}" width="${5 * c}" height="${5 * c}" fill="#fff"/><rect x="${(x + 2) * c}" y="${(y + 2) * c}" width="${3 * c}" height="${3 * c}" fill="#111"/>`
+        const inFinder = (x, y) => (x < 8 && y < 8) || (x > n - 9 && y < 8) || (x < 8 && y > n - 9)
+        let out = ''
+        for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (!inFinder(x, y) && rnd() > 0.52) out += `<rect x="${x * c}" y="${y * c}" width="${c}" height="${c}" fill="#111"/>`
+        svg.innerHTML = out + finder(0, 0) + finder(n - 7, 0) + finder(0, n - 7)
+      })
+
+      document.querySelectorAll('[data-sign]').forEach((svg) => {
+        let d = 'M6 22'
+        let x = 6
+        for (let i = 0; i < 5; i++) {
+          x += 14 + rnd() * 8
+          d += ` C ${x - 10} ${4 + rnd() * 6}, ${x - 4} ${4 + rnd() * 6}, ${x} ${18 + rnd() * 8}`
+        }
+        svg.innerHTML = `<path d="${d}" fill="none" stroke="#1d4ed8" stroke-width="1.6" stroke-linecap="round"/><path d="M14 27 L ${x - 6} 25" stroke="#1d4ed8" stroke-width="1" opacity="0.7"/>`
+      })
+
+      document.querySelectorAll('[data-barcode]').forEach((svg) => {
+        let x = 0, out = ''
+        while (x < 196) {
+          const w = 0.8 + Math.floor(rnd() * 3) * 0.9
+          out += `<rect x="${x}" y="0" width="${w}" height="40" fill="#111"/>`
+          x += w + 0.8 + Math.floor(rnd() * 2) * 1.1
+        }
+        svg.innerHTML = out
+      })
+    </script>
+  </body>
+</html>

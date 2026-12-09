@@ -3,8 +3,9 @@
 Generate mock extraction results for the synthetic sample bundle TRN-CAP-0001.pdf.
 
 Every value is located in the PDF's text layer, so the bounding boxes are real.
-The output follows the API contract (docs/api-contract.md) and is used by the
-frontend's mock API until the FastAPI backend exists.
+The output follows the API contract (docs/api-contract.md) and powers the
+frontend's Demo tab. scripts/demo/build_demo_pdf.sh rebuilds the bundled PDF
+(a recreation of the reference) and then runs this script on it.
 
 Confidence scores are MOCK values (deterministic, 0.88-0.99), except two that are
 set below 85% on purpose so the "Needs review" flow can be tested.
