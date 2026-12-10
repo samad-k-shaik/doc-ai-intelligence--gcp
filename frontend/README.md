@@ -2,6 +2,29 @@
 
 React + TypeScript + Vite + Tailwind CSS. See the [root README](../README.md) for setup and the [API contract](../docs/api-contract.md) for the data shapes.
 
+## Run the UI on its own
+
+`make dev-ui` (or `cd frontend && npm run dev`) runs the UI on **mock data**, so no backend is needed. The mock backend starts empty and resets when you reload the page.
+
+To use the API instead of mock data, run `make dev` from the repo root. Or set `VITE_USE_MOCK=false` in `frontend/.env.local` (see [`.env.example`](.env.example)) and start the API on port 8080: Vite forwards `/api` to it.
+
+Other commands (run them in `frontend/`):
+
+```bash
+npm run build      # type-check and production build
+npm run lint       # oxlint
+npm test           # unit tests (vitest)
+```
+
+## Try it
+
+**Demo tab:** open **Demo** and click **Run demo** to watch a synthetic 3-page trade bundle (`TRN-CAP-0001.pdf`: tax invoice, packing list, house air waybill) go through the pipeline in real time. Then open it in the review screen, where 164 values have bounding boxes and 2 are set below 85% on purpose.
+- Demo data is saved in your browser until you click **Delete demo data**.
+- It's never sent to the backend, so it also works when the real API is connected.
+- To rebuild the demo PDF and its data, see [`scripts/README.md`](../scripts/README.md).
+
+**JSON view:** in the review screen, switch the right-hand panel from **Fields** to **JSON** to see the data extracted from each document (tax invoice, packing list, air waybill) or from the whole file. Your corrections are included. Tick **Confidence & boxes** to add each value's score, page and position. You can **Copy** it or **Download** it as `.json`.
+
 ## Structure
 
 ```

@@ -1,21 +1,6 @@
 # Backend: FastAPI + Document AI pipeline
 
-Implements [`docs/api-contract.md`](https://github.com/samad-k-shaik/doc-ai-intelligence--gcp/blob/main/docs/api-contract.md) for the review UI, and the pipeline from the architecture diagram:
-
-```mermaid
-flowchart LR
-    UP[POST /documents] --> GCS[(GCS originals/)]
-    GCS --> SPLIT[Split into pages]
-    SPLIT --> CLS[Document AI classifier]
-    CLS -->|confidence ≥ 85%| FOLD[(GCS classified/&lt;type&gt;/)]
-    CLS -->|confidence < 85%| REVAL[(Revalidation bucket)]
-    CLS --> EXT[Document AI extractor]
-    EXT --> SCORE{All values ≥ 85%?}
-    SCORE -->|yes| BQ[(BigQuery)]
-    SCORE -->|no, first try| EXT
-    SCORE -->|no, after retry| REVIEW[needs_review → UI]
-    REVIEW -->|correct / reclassify / reextract / approve| BQ
-```
+Implements [`docs/api-contract.md`](../docs/api-contract.md) for the review UI, and the pipeline in [`docs/architecture.md`](../docs/architecture.md): split → classify → extract → score → BigQuery or needs review.
 
 ## Layout
 
@@ -37,7 +22,7 @@ flowchart LR
 | `app/services/bigquery.py` | Rows for BigQuery (+ a fake) |
 | `app/services/repository.py` | Document state: in-memory or Firestore |
 | `app/services/tasks.py` | Background work: inline or Cloud Tasks |
-| [`../infra/`](../infra/) | At the repo root: GCP setup script, Cloud Run deploy, BigQuery schema, bucket CORS |
+| [`../infra/`](../infra/README.md) | At the repo root: GCP setup script, Cloud Run deploy, BigQuery schema, bucket CORS |
 | `tests/` | pytest, runs fully offline |
 | [`../docs/issues/backend/`](../docs/issues/backend/) | At the repo root: the backend GitHub issues (#16–#28) as markdown files |
 
@@ -69,12 +54,7 @@ ruff check .    # lint
 
 ## Run against real GCP
 
-Run these from the repo root.
-
-1. `PROJECT_ID=<project> ./infra/setup.sh`: APIs, buckets, BigQuery table, Firestore, Cloud Tasks queue, service account.
-2. Create the Document AI processors (one classifier, and an extractor per document type) and put their ids in `.env` or `infra/env.dev.yaml`.
-3. Locally: `gcloud auth application-default login`, then set `GCP_MODE=gcp` in `.env`.
-4. Deploy: `make deploy PROJECT_ID=<project>` builds the one image (UI + API) and deploys it. Then set `SERVICE_URL` as `infra/deploy.sh` says.
+Setting up a Google Cloud project, pointing this API at it (`GCP_MODE=gcp`) and deploying are all in [`infra/README.md`](../infra/README.md).
 
 ## Settings that matter
 
