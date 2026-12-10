@@ -102,6 +102,9 @@ class DocumentSummary(CamelModel):
     uploaded_at: datetime = Field(default_factory=utcnow)
     updated_at: datetime = Field(default_factory=utcnow)
     approved_at: datetime | None = None
+    # When these values were last written to BigQuery. Cleared when they change (a correction or a
+    # re-run), so Approve knows whether BigQuery already has them.
+    exported_at: datetime | None = None
 
 
 class DocumentDetail(DocumentSummary):

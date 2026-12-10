@@ -107,6 +107,8 @@ export interface DocumentSummary {
   uploadedAt: string
   updatedAt: string
   approvedAt: string | null
+  /** When these values were last written to BigQuery; `null` if not yet, or changed since. */
+  exportedAt: string | null
 }
 
 export interface DocumentDetail extends DocumentSummary {

@@ -44,6 +44,7 @@ export function newDocument(init: {
     uploadedAt: at,
     updatedAt: at,
     approvedAt: null,
+    exportedAt: null,
     subDocuments: [],
   }
 }
@@ -88,6 +89,8 @@ function finishRun(record: MockRecord, kind: PipelineKind, now: number): void {
     doc.attempts += 1
   }
   doc.status = doc.lowConfidenceCount > 0 ? 'needs_review' : 'completed'
+  // Like the real pipeline: a document that completes on its own is written to BigQuery then.
+  doc.exportedAt = doc.status === 'completed' ? new Date(now).toISOString() : null
 }
 
 /** Moves a record forward according to how much time has passed. Returns true if it changed. */
@@ -175,6 +178,7 @@ export function createRecordOps(
       if (!field.corrected) field.originalValue = field.value
       field.value = update.value.trim()
       field.corrected = true
+      record.doc.exportedAt = null
       refreshSummary(record.doc, now())
       changed()
       return clone(record.doc)
@@ -198,6 +202,7 @@ export function createRecordOps(
       record.doc.status = 'completed'
       record.doc.approvedAt = new Date(now()).toISOString()
       record.doc.updatedAt = record.doc.approvedAt
+      record.doc.exportedAt ??= record.doc.approvedAt
       changed()
       return toSummary(clone(record.doc))
     },
