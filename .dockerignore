@@ -7,7 +7,6 @@
 frontend/dist
 backend/.venv
 backend/tests
-backend/issues
 
 # Secrets and local config
 **/.env
