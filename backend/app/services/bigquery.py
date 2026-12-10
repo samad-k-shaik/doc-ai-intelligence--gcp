@@ -1,4 +1,4 @@
-"""Write final values (including corrections) to BigQuery. Schema: infra/bigquery_schema.json."""
+"""Write final values (including corrections) to BigQuery. Schema: infra/bigquery_schema.json (repo root)."""
 
 from typing import Protocol
 

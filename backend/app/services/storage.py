@@ -30,7 +30,7 @@ class FakeStorage:
     so the review UI can load the PDF without a GCP account.
     """
 
-    def __init__(self, public_base_url: str = "http://localhost:8080") -> None:
+    def __init__(self, public_base_url: str = "") -> None:
         self.objects: dict[str, bytes] = {}
         self.public_base_url = public_base_url.rstrip("/")
 

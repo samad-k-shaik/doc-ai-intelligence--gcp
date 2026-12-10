@@ -7,20 +7,20 @@ from app.main import create_app
 from tests.conftest import make_pdf
 
 CONTRACT_ROUTES = {
-    ("post", "/documents"),
-    ("get", "/documents"),
-    ("get", "/documents/{doc_id}"),
-    ("get", "/documents/{doc_id}/pdf-url"),
-    ("patch", "/documents/{doc_id}/fields/{field_id}"),
-    ("post", "/documents/{doc_id}/reclassify"),
-    ("post", "/documents/{doc_id}/reextract"),
-    ("post", "/documents/{doc_id}/approve"),
+    ("post", "/api/documents"),
+    ("get", "/api/documents"),
+    ("get", "/api/documents/{doc_id}"),
+    ("get", "/api/documents/{doc_id}/pdf-url"),
+    ("patch", "/api/documents/{doc_id}/fields/{field_id}"),
+    ("post", "/api/documents/{doc_id}/reclassify"),
+    ("post", "/api/documents/{doc_id}/reextract"),
+    ("post", "/api/documents/{doc_id}/approve"),
     ("get", "/health"),
 }
 
 
 def upload(client, pdf: bytes, name: str = "bundle.pdf"):
-    return client.post("/documents", files={"file": (name, pdf, "application/pdf")})
+    return client.post("/api/documents", files={"file": (name, pdf, "application/pdf")})
 
 
 def test_openapi_lists_every_contract_endpoint(client):
@@ -42,7 +42,7 @@ def test_settings_read_from_environment(monkeypatch):
 
 def test_cors_allows_local_ui(client):
     res = client.options(
-        "/documents",
+        "/api/documents",
         headers={"Origin": "http://localhost:5173", "Access-Control-Request-Method": "POST"},
     )
     assert res.status_code == 200
@@ -56,7 +56,7 @@ def test_cors_rejects_unknown_origin(client):
 
 def test_detail_is_camel_case_and_matches_ui_types(client, sample_pdf):
     doc_id = upload(client, sample_pdf).json()["id"]
-    detail = client.get(f"/documents/{doc_id}").json()
+    detail = client.get(f"/api/documents/{doc_id}").json()
     assert set(detail) == {
         "id", "fileName", "sizeBytes", "pageCount", "status", "documentTypes", "overallConfidence",
         "lowConfidenceCount", "attempts", "error", "uploadedAt", "updatedAt", "approvedAt", "subDocuments",
@@ -86,7 +86,7 @@ def test_upload_too_large_is_413(settings):
 
 
 def test_unknown_document_is_404_with_detail(client):
-    res = client.get("/documents/doc-missing")
+    res = client.get("/api/documents/doc-missing")
     assert res.status_code == 404
     assert res.json() == {"detail": "Document not found"}
 
@@ -94,15 +94,15 @@ def test_unknown_document_is_404_with_detail(client):
 def test_list_is_newest_first(client, sample_pdf):
     first = upload(client, sample_pdf, "a.pdf").json()["id"]
     second = upload(client, sample_pdf, "b.pdf").json()["id"]
-    assert [d["id"] for d in client.get("/documents").json()] == [second, first]
+    assert [d["id"] for d in client.get("/api/documents").json()] == [second, first]
 
 
 def test_pdf_url_is_served_locally_in_fake_mode(client, sample_pdf):
     doc_id = upload(client, sample_pdf).json()["id"]
-    body = client.get(f"/documents/{doc_id}/pdf-url").json()
+    body = client.get(f"/api/documents/{doc_id}/pdf-url").json()
     assert set(body) == {"url", "expiresAt"}
-    assert body["url"].startswith("http://localhost:8080/fake-gcs/")
-    pdf = client.get(body["url"].removeprefix("http://localhost:8080"))
+    assert body["url"].startswith("/fake-gcs/")  # same address as the UI
+    pdf = client.get(body["url"])
     assert pdf.status_code == 200
     assert pdf.headers["content-type"] == "application/pdf"
     assert pdf.content == sample_pdf
@@ -115,7 +115,7 @@ def test_fake_gcs_route_absent_in_gcp_mode(settings):
 
 def test_reclassify_and_reextract_return_new_status(client, sample_pdf):
     doc_id = upload(client, sample_pdf).json()["id"]
-    res = client.post(f"/documents/{doc_id}/reclassify")
+    res = client.post(f"/api/documents/{doc_id}/reclassify")
     assert res.status_code == 200 and res.json()["status"] == "classifying"
-    res = client.post(f"/documents/{doc_id}/reextract")
+    res = client.post(f"/api/documents/{doc_id}/reextract")
     assert res.status_code == 200 and res.json()["status"] == "extracting"

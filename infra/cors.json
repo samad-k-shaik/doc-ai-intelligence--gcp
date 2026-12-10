@@ -1,6 +1,6 @@
 [
   {
-    "origin": ["https://<ui-domain>", "http://localhost:5173"],
+    "origin": ["https://<cloud-run-service-url>", "http://localhost:5173"],
     "method": ["GET"],
     "responseHeader": ["Content-Type", "Content-Length", "Content-Range", "Accept-Ranges"],
     "maxAgeSeconds": 3600

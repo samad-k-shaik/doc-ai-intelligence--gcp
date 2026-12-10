@@ -15,8 +15,10 @@ class Settings(BaseSettings):
     environment: Literal["local", "dev", "prod"] = "local"
     cors_origins: list[str] = Field(default_factory=lambda: ["http://localhost:5173"])
     max_upload_mb: int = 20
-    # Where the browser reaches this API. Only used for fake "signed" URLs (GCP_MODE=fake).
-    public_base_url: str = "http://localhost:8080"
+    # Fake mode only: prefix of the local PDF URLs. Empty = same address as the UI (/fake-gcs/...).
+    public_base_url: str = ""
+    # Folder with the built UI (frontend/dist). Set in the Docker image; empty = serve the API only.
+    frontend_dist: str = ""
 
     # --- GCP ---
     gcp_project_id: str = ""
@@ -53,6 +55,9 @@ class Settings(BaseSettings):
     cloud_tasks_queue: str = "doc-pipeline"
     service_url: str = ""  # public URL of this service, used as Cloud Tasks target
     tasks_service_account: str = ""  # SA that signs the Cloud Tasks OIDC token
+    # Check the Cloud Tasks token on /internal/tasks/process. Users can reach this service (it serves
+    # the UI), so leave it on unless Cloud Run's own IAM check already guards the route.
+    verify_task_token: bool = True
 
     @property
     def max_upload_bytes(self) -> int:

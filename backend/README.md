@@ -21,11 +21,12 @@ flowchart LR
 
 | Path | What's there |
 |---|---|
-| `app/main.py` | FastAPI app, CORS, routers |
+| `app/main.py` | FastAPI app: the API under `/api`, `/health`, `/internal`, then the built UI |
+| `app/web.py` | Serves the built UI (`FRONTEND_DIST`), with `index.html` for every UI page |
 | `app/config.py` | All settings (env vars / `.env`) |
 | `app/models/schemas.py` | Pydantic models matching the contract (camelCase JSON) |
-| `app/api/routes/documents.py` | `/documents` endpoints used by the UI |
-| `app/api/routes/internal.py` | `/health` and the Cloud Tasks target `/internal/tasks/process` |
+| `app/api/routes/documents.py` | `/api/documents` endpoints used by the UI |
+| `app/api/routes/internal.py` | `/health` and the Cloud Tasks target `/internal/tasks/process`, which checks the caller's token |
 | `app/api/routes/fake_gcs.py` | Local only (`GCP_MODE=fake`): serves the uploaded PDFs so the UI's PDF viewer works without GCP |
 | `app/pipeline/orchestrator.py` | split → classify → extract → score → BigQuery / needs_review |
 | `app/pipeline/scoring.py` | The 85% confidence rules |
@@ -36,13 +37,17 @@ flowchart LR
 | `app/services/bigquery.py` | Rows for BigQuery (+ a fake) |
 | `app/services/repository.py` | Document state: in-memory or Firestore |
 | `app/services/tasks.py` | Background work: inline or Cloud Tasks |
-| `infra/` | GCP setup script, Cloud Run deploy, BigQuery schema, bucket CORS |
+| [`../infra/`](../infra/) | At the repo root: GCP setup script, Cloud Run deploy, BigQuery schema, bucket CORS |
 | `tests/` | pytest, runs fully offline |
 | [`issues/`](issues/) | The backend GitHub issues (#16–#28) as markdown files |
 
-Every GCP dependency has a fake, so the whole pipeline runs locally with no GCP account (`GCP_MODE=fake`). In fake mode `GET /documents/{id}/pdf-url` returns `http://localhost:8080/fake-gcs/...`, which this backend serves itself.
+Every GCP dependency has a fake, so the whole pipeline runs locally with no GCP account (`GCP_MODE=fake`). In fake mode `GET /api/documents/{id}/pdf-url` returns `/fake-gcs/...`, which this backend serves itself.
+
+The UI and this API run as **one app**: the root [`Dockerfile`](../Dockerfile) builds the UI and copies it into the API's image, and FastAPI serves it at every path outside `/api`.
 
 ## Run locally
+
+From the repo root, `make install` then `make dev` runs this API and the UI together. To run the API on its own:
 
 Requires Python 3.12+.
 
@@ -55,7 +60,7 @@ cp .env.example .env
 uvicorn app.main:app --reload --port 8080
 ```
 
-Open http://localhost:8080/docs. To use it from the UI, set `VITE_USE_MOCK=false` and `VITE_API_BASE_URL=http://localhost:8080` in `frontend/.env.local`.
+Open http://localhost:8080/docs. The UI's dev server forwards `/api` here, so `make dev` (or `VITE_USE_MOCK=false` in `frontend/.env.local`) is all the UI needs.
 
 ```bash
 pytest          # tests
@@ -64,18 +69,22 @@ ruff check .    # lint
 
 ## Run against real GCP
 
+Run these from the repo root.
+
 1. `PROJECT_ID=<project> ./infra/setup.sh`: APIs, buckets, BigQuery table, Firestore, Cloud Tasks queue, service account.
 2. Create the Document AI processors (one classifier, and an extractor per document type) and put their ids in `.env` or `infra/env.dev.yaml`.
 3. Locally: `gcloud auth application-default login`, then set `GCP_MODE=gcp` in `.env`.
-4. Deploy: `PROJECT_ID=<project> ./infra/deploy.sh`, then set `SERVICE_URL` as the script says.
+4. Deploy: `make deploy PROJECT_ID=<project>` builds the one image (UI + API) and deploys it. Then set `SERVICE_URL` as `infra/deploy.sh` says.
 
 ## Settings that matter
 
 | Variable | Default | Meaning |
 |---|---|---|
 | `GCP_MODE` | `fake` | `gcp` calls Document AI, GCS and BigQuery |
-| `CORS_ORIGINS` | `["http://localhost:5173"]` | JSON list; add the deployed UI's origin |
-| `PUBLIC_BASE_URL` | `http://localhost:8080` | Fake mode only: base of the local PDF URLs |
+| `CORS_ORIGINS` | `["http://localhost:5173"]` | JSON list. Only needed when the UI runs on another address |
+| `PUBLIC_BASE_URL` | empty | Fake mode only: prefix of the local PDF URLs (empty = the UI's own address) |
+| `FRONTEND_DIST` | empty | Folder with the built UI. Set to `/app/static` in the Docker image |
+| `VERIFY_TASK_TOKEN` | `true` | Check the Cloud Tasks token on `/internal/tasks/process` |
 | `REPOSITORY_BACKEND` | `memory` | `firestore` on Cloud Run (memory is lost on restart) |
 | `TASK_MODE` | `inline` | `cloud_tasks` on Cloud Run, so the pipeline isn't tied to the upload request |
 | `CONFIDENCE_THRESHOLD` | `0.85` | Below this a value counts as low |
