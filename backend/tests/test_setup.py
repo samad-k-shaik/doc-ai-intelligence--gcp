@@ -59,7 +59,8 @@ def test_detail_is_camel_case_and_matches_ui_types(client, sample_pdf):
     detail = client.get(f"/api/documents/{doc_id}").json()
     assert set(detail) == {
         "id", "fileName", "sizeBytes", "pageCount", "status", "documentTypes", "overallConfidence",
-        "lowConfidenceCount", "attempts", "error", "uploadedAt", "updatedAt", "approvedAt", "subDocuments",
+        "lowConfidenceCount", "attempts", "error", "uploadedAt", "updatedAt", "approvedAt", "exportedAt",
+        "subDocuments",
     }  # fmt: skip
     sub = detail["subDocuments"][0]
     assert set(sub) == {"id", "type", "label", "pages", "classifierConfidence", "confidence", "fields", "tables"}

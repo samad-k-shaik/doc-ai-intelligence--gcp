@@ -10,7 +10,7 @@ split pages -> classify each page -> GCS folders / revalidation bucket
 import logging
 
 from app.config import Settings
-from app.models.schemas import DocumentDetail, DocumentStatus, ProcessTask, SubDocument
+from app.models.schemas import DocumentDetail, DocumentStatus, ProcessTask, SubDocument, utcnow
 from app.pipeline.scoring import classification_is_low, score
 from app.services import storage as paths
 from app.services.bigquery import BigQueryWriter
@@ -46,18 +46,29 @@ class Pipeline:
             log.warning("Document %s not found", task.document_id)
             return
         try:
-            if task.mode == "full":
+            mode = self._first_step(doc, task.mode)
+            doc.exported_at = None  # new values are coming; BigQuery doesn't have them yet
+            if mode == "full":
                 self._split(doc)
-            if task.mode in ("full", "reclassify"):
+            if mode in ("full", "reclassify"):
                 self._classify(doc)
             # The automatic retry only happens on the first (full) run.
-            max_attempts = self.s.max_extraction_attempts if task.mode == "full" else 1
+            max_attempts = self.s.max_extraction_attempts if mode == "full" else 1
             self._extract_and_score(doc, max_attempts)
         except Exception as exc:  # any step failing marks the document as failed
             log.exception("Pipeline failed for %s", doc.id)
             doc.status = DocumentStatus.FAILED
             doc.error = str(exc)
             self.repo.save(doc)
+
+    @staticmethod
+    def _first_step(doc: DocumentDetail, mode: str) -> str:
+        """A re-run can't skip a step that never finished, e.g. when the classifier failed last time."""
+        if doc.page_count is None:
+            return "full"  # the PDF was never split
+        if mode == "reextract" and not doc.sub_documents:
+            return "reclassify"  # the pages were never classified
+        return mode
 
     # ------------------------------------------------------------------ steps
 
@@ -115,6 +126,9 @@ class Pipeline:
         self.repo.save(doc)
 
     def _extract_and_score(self, doc: DocumentDetail, max_attempts: int) -> None:
+        if not doc.sub_documents:
+            # Never mark a file "completed" with no values.
+            raise ValueError("No documents were found in this file, so there was nothing to extract.")
         for attempt in range(1, max_attempts + 1):
             self._set_status(doc, DocumentStatus.EXTRACTING)
             doc.attempts += 1
@@ -130,6 +144,7 @@ class Pipeline:
 
             if doc.low_confidence_count == 0 and not classification_is_low(doc, self.s.classifier_threshold):
                 self.bq.write_document(doc)
+                doc.exported_at = utcnow()
                 self._set_status(doc, DocumentStatus.COMPLETED)
                 return
             if attempt < max_attempts:

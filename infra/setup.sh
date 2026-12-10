@@ -24,6 +24,9 @@ gcloud storage buckets update "gs://${BUCKET}" --cors-file=infra/cors.json
 # BigQuery
 bq --location="$REGION" mk --dataset "${PROJECT_ID}:doc_ai" || true
 bq mk --table "${PROJECT_ID}:doc_ai.extracted_fields" infra/bigquery_schema.json || true
+# Each document's newest values (every write appends rows; see the SQL file)
+bq mk --use_legacy_sql=false --view "$(sed "s/{PROJECT_ID}/${PROJECT_ID}/" infra/bigquery_latest_view.sql)" \
+  "${PROJECT_ID}:doc_ai.extracted_fields_latest" || true
 
 # Firestore (native mode)
 gcloud firestore databases create --location="$REGION" || true

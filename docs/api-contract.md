@@ -97,11 +97,11 @@ A V4 signed URL for **GET** only, valid for about 15 minutes. The UI caches it f
 
 ### `POST /api/documents/{id}/reextract`: revalidation extractor
 
-Both start a background run and return a `DocumentSummary` with the new status (`classifying` or `extracting`). The new results **replace** the current values, including corrections. The UI warns the user about this. **409** if the document is processing or approved.
+Both start a background run and return a `DocumentSummary` with the new status (`classifying` or `extracting`). If an earlier step never finished (the document failed before it was split or classified), the run starts from that step. The new results **replace** the current values, including corrections. The UI warns the user about this. **409** if the document is processing or approved.
 
 ### `POST /api/documents/{id}/approve`: approve and send to BigQuery
 
-Sets `status: "completed"` and `approvedAt`, and writes the final values (including corrections) to BigQuery. After this the document is read-only. Returns a `DocumentSummary`.
+Sets `status: "completed"` and `approvedAt`, and writes the final values (including corrections) to BigQuery, unless BigQuery already has them unchanged (`exportedAt` is set). After this the document is read-only. Returns a `DocumentSummary`. **409** if the document is processing, already approved, or failed.
 
 ---
 
@@ -123,7 +123,8 @@ Sets `status: "completed"` and `approvedAt`, and writes the final values (includ
   "error": null,
   "uploadedAt": "2026-12-09T08:00:00Z",
   "updatedAt": "2026-12-09T08:01:00Z",
-  "approvedAt": null
+  "approvedAt": null,
+  "exportedAt": null
 }
 ```
 
@@ -134,6 +135,7 @@ Sets `status: "completed"` and `approvedAt`, and writes the final values (includ
 | `overallConfidence` | Mean over all values; `null` until scoring is done |
 | `lowConfidenceCount` | Values < 0.85 that have **not** been corrected or confirmed |
 | `attempts` | Extraction runs so far (the automatic retry counts) |
+| `exportedAt` | When these values were last written to BigQuery. `null` if they haven't been yet, or changed since (a correction or a re-run). Each write appends rows; the BigQuery view `extracted_fields_latest` shows only each document's newest values. |
 
 ### `DocumentDetail`
 

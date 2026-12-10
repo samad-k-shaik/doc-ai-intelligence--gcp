@@ -89,6 +89,7 @@ def correct_field(doc_id: str, field_id: str, body: FieldCorrection, svc: Svc) -
     field.corrected = True  # sending the current value = "reviewer confirmed it"
     # TODO(#11): record who made the correction (IAP header) and when, in an audit trail.
     score(doc, svc.settings.confidence_threshold)
+    doc.exported_at = None  # BigQuery has the old value; Approve writes the new one
     return svc.repo.save(doc)
 
 
@@ -117,7 +118,13 @@ def reextract(doc_id: str, background: BackgroundTasks, svc: Svc) -> DocumentSum
 def approve(doc_id: str, svc: Svc) -> DocumentSummary:
     doc = _get_or_404(svc, doc_id)
     _ensure_editable(doc)
-    svc.bigquery.write_document(doc)  # TODO(#11): pass approved_by from the IAP identity
+    if doc.status == DocumentStatus.FAILED:
+        raise HTTPException(status.HTTP_409_CONFLICT, "A failed document cannot be approved")
+    # A document that completed on its own was written when it completed. Write it again only if its
+    # values changed since then; otherwise BigQuery would get every row twice.
+    if doc.exported_at is None:
+        svc.bigquery.write_document(doc)  # TODO(#11): pass approved_by from the IAP identity
+        doc.exported_at = utcnow()
     doc.status = DocumentStatus.COMPLETED
     doc.approved_at = utcnow()
     return svc.repo.save(doc).summary()

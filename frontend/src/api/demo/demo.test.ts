@@ -17,6 +17,7 @@ const realDoc: DocumentSummary = {
   uploadedAt: '2026-01-01T00:00:00.000Z',
   updatedAt: '2026-01-01T00:00:00.000Z',
   approvedAt: null,
+  exportedAt: null,
 }
 
 /** Backend stub that records which methods were called. */

@@ -83,6 +83,7 @@ describe('extraction JSON', () => {
       status: 'needs_review',
       overallConfidence: 0.93111,
       approvedAt: null,
+      exportedAt: null,
       subDocuments: [invoice, { ...invoice, id: 'pl', type: 'packing_list', label: 'Packing List' }],
     } as unknown as DocumentDetail
     const json = fileJson(doc, { detailed: false })
