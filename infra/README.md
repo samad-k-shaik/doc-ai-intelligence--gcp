@@ -10,6 +10,7 @@ Run every command from the **repository root**.
 | [`deploy.sh`](deploy.sh) | Builds the one image (UI + API) with Cloud Build and deploys it to Cloud Run. `make deploy` runs it |
 | [`env.dev.yaml`](env.dev.yaml) | The Cloud Run settings for the dev environment. Fill in the `<…>` values before you deploy |
 | [`bigquery_schema.json`](bigquery_schema.json) | Columns of the `doc_ai.extracted_fields` table: one row per extracted value |
+| [`bigquery_latest_view.sql`](bigquery_latest_view.sql) | The `doc_ai.extracted_fields_latest` view: each document's newest values. The table keeps every write (approving a correction adds a new set of rows), so read this view instead |
 | [`cors.json`](cors.json) | Lets the browser read PDFs from the bucket. Why: [API contract, GCS bucket CORS](../docs/api-contract.md#gcs-bucket-cors) |
 
 ## Set up a project and deploy
@@ -24,7 +25,7 @@ Run every command from the **repository root**.
 | Resource | Name |
 |---|---|
 | Buckets | `<project>-doc-ai` (originals and classified pages), `<project>-doc-ai-revalidation` |
-| BigQuery | dataset `doc_ai`, table `extracted_fields` |
+| BigQuery | dataset `doc_ai`, table `extracted_fields`, view `extracted_fields_latest` |
 | Firestore | the default database, native mode |
 | Cloud Tasks queue | `doc-pipeline` |
 | Service account | `doc-ai-backend`, with the roles listed in the script |
