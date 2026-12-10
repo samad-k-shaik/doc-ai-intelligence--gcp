@@ -58,7 +58,8 @@ export function FieldsPanel({
       scrolledNonce.current = scrollRequest.nonce
       scrollRef.current
         ?.querySelector(`[data-field-id="${CSS.escape(scrollRequest.id)}"]`)
-        ?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' })
+        // Centered, so a table cell's ✓/edit panel below the table is on screen too.
+        ?.scrollIntoView({ block: 'center', inline: 'center', behavior: 'smooth' })
     })
     return () => cancelAnimationFrame(frame)
   }, [scrollRequest, view])

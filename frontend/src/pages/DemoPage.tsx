@@ -34,7 +34,7 @@ export function DemoPage() {
   }
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
+    <div className="mx-auto max-w-5xl px-4 py-8 motion-safe:animate-enter sm:px-6">
       <h1 className="flex items-center gap-2 text-xl font-semibold">
         <Sparkles aria-hidden className="size-5 text-indigo-500" />
         Demo
@@ -117,6 +117,10 @@ export function DemoPage() {
             <li>Hover over any box on the PDF to see the field name and its confidence.</li>
             <li>Click a value on the right and the PDF jumps to its box. Click a box and its value is highlighted.</li>
             <li>
+              Click <b className="font-medium text-slate-800">2 to check → Next</b> at the top to jump straight to each value that
+              still needs checking.
+            </li>
+            <li>
               <b className="font-medium text-slate-800">Tax Invoice → Line items</b>: the IGST amount in row 3 is amber (68%). Click it, then
               correct or confirm it.
             </li>
@@ -168,8 +172,9 @@ export function DemoPage() {
 
 function Fact({ label, value, amber = false }: { label: string; value: number; amber?: boolean }) {
   return (
-    <div className="rounded-lg bg-slate-50 px-3 py-2">
-      <dt className="text-xs text-slate-500">{label}</dt>
+    // Value pinned to the bottom so the numbers line up when a label wraps.
+    <div className="flex flex-col justify-between gap-1 rounded-lg bg-slate-50 px-3 py-2 ring-1 ring-slate-100 ring-inset">
+      <dt className="text-xs leading-snug text-slate-500">{label}</dt>
       <dd className={clsx('text-lg font-semibold tabular-nums', amber ? 'text-amber-700' : 'text-slate-900')}>{value}</dd>
     </div>
   )
@@ -190,7 +195,7 @@ function Thumbnails({ url, labels }: { url: string; labels: string[] }) {
               loading={<div className="aspect-[210/297] w-24 animate-pulse bg-slate-100" />}
               className="overflow-hidden rounded-sm shadow-sm ring-1 ring-slate-200"
             />
-            <figcaption className="mt-1 truncate text-[11px] text-slate-500">
+            <figcaption className="mt-1 text-[11px] leading-tight text-slate-500">
               {i + 1} · {label}
             </figcaption>
           </figure>

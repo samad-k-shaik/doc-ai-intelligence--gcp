@@ -10,7 +10,7 @@ import { FieldsPanel, type PanelView } from '../features/review/FieldsPanel'
 import { PdfViewer, type ViewerBox } from '../features/review/PdfViewer'
 import { ReviewHeader } from '../features/review/ReviewHeader'
 import { useDocument, usePdfUrl, useUpdateField } from '../hooks/queries'
-import { documentFields } from '../lib/fields'
+import { documentFields, unverifiedLowFields } from '../lib/fields'
 import { isProcessing, STATUS_LABEL } from '../lib/status'
 
 export function ReviewPage() {
@@ -113,12 +113,24 @@ function Review({ document: doc }: { document: DocumentDetail }) {
     setScrollRequest((r) => ({ id: fieldId, nonce: (r?.nonce ?? 0) + 1 }))
   }
 
+  /** "Next" in the header: cycle through the values that still need checking, in document order. */
+  const goToNextToCheck = () => {
+    const pending = unverifiedLowFields(refs)
+    if (pending.length === 0) return
+    const current = pending.findIndex((r) => r.field.id === selectedId)
+    const next = pending[(current + 1) % pending.length]
+    setPanelView('fields')
+    setActiveSubDocumentId(next.subDocument.id)
+    selectFromPanel(next.field)
+    setScrollRequest((r) => ({ id: next.field.id, nonce: (r?.nonce ?? 0) + 1 }))
+  }
+
   const saveField = (field: ExtractedField, value: string) =>
     updateField.mutateAsync({ fieldId: field.id, value })
 
   return (
     <div className="flex flex-col lg:h-full">
-      <ReviewHeader document={doc} />
+      <ReviewHeader document={doc} onNextToCheck={goToNextToCheck} />
 
       <div className="flex min-h-0 flex-1 flex-col lg:flex-row">
         <div className="h-[70vh] min-w-0 flex-1 lg:h-auto">

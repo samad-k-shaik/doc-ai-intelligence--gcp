@@ -1,4 +1,4 @@
-import { ArrowLeft, CircleCheck, RefreshCw, ScanSearch, TriangleAlert } from 'lucide-react'
+import { ArrowLeft, ArrowRight, CircleCheck, RefreshCw, ScanSearch, TriangleAlert } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { isDemoId } from '../../api'
@@ -17,7 +17,14 @@ import { isProcessing } from '../../lib/status'
 
 type PendingAction = 'reclassify' | 'reextract' | 'approve' | null
 
-export function ReviewHeader({ document: doc }: { document: DocumentDetail }) {
+export function ReviewHeader({
+  document: doc,
+  onNextToCheck,
+}: {
+  document: DocumentDetail
+  /** Selects the next value below 85% that nobody has checked yet. */
+  onNextToCheck: () => void
+}) {
   const [pending, setPending] = useState<PendingAction>(null)
   const reclassify = useDocumentAction(doc.id, 'reclassify')
   const reextract = useDocumentAction(doc.id, 'reextract')
@@ -77,10 +84,19 @@ export function ReviewHeader({ document: doc }: { document: DocumentDetail }) {
                 <ConfidenceMeter value={doc.overallConfidence} />
               </div>
               {lowFields.length > 0 ? (
-                <p className="flex items-center gap-1 font-medium text-amber-700">
+                <button
+                  type="button"
+                  onClick={onNextToCheck}
+                  title="Go to the next value below 85% that hasn't been checked"
+                  className="flex h-8 items-center gap-1.5 rounded-md bg-amber-50 px-2.5 font-medium text-amber-800 ring-1 ring-amber-200 transition-colors ring-inset hover:bg-amber-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600"
+                >
                   <TriangleAlert aria-hidden className="size-4" />
                   {lowFields.length} to check
-                </p>
+                  <span className="ml-0.5 flex items-center gap-0.5 border-l border-amber-200 pl-2 text-amber-700">
+                    Next
+                    <ArrowRight aria-hidden className="size-3.5" />
+                  </span>
+                </button>
               ) : (
                 <p className="flex items-center gap-1 font-medium text-emerald-700">
                   <CircleCheck aria-hidden className="size-4" />
@@ -159,8 +175,9 @@ export function ReviewHeader({ document: doc }: { document: DocumentDetail }) {
         ) : (
           <>
             <p>
-              These {lowFields.length} values are below 85% and haven't been checked yet. Check them first, or approve
-              anyway.
+              {lowFields.length === 1
+                ? "This value is below 85% and hasn't been checked yet. Check it first, or approve anyway."
+                : `These ${lowFields.length} values are below 85% and haven't been checked yet. Check them first, or approve anyway.`}
             </p>
             <ul className="mt-3 divide-y divide-amber-100 rounded-lg border border-amber-200 bg-amber-50">
               {lowFields.map(({ field, subDocument, table }) => (
