@@ -19,7 +19,7 @@ Repeat these steps for every piece of work:
 
 ### 1. Look
 
-You may do these without asking: read files, search the code, read GitHub issues and pull requests, run the tests and linters, and start the app locally to see how it behaves today.
+You may do these without asking: read files, search the code, read GitHub issues and pull requests, run the tests and linters (`make test`), and start the app locally (`make dev`) to see how it behaves today.
 
 ### 2. Explain the plan
 
@@ -96,26 +96,32 @@ Never merge a pull request; a person does that.
 
 Bank document bundles (tax invoice, packing list, air waybill, …) are classified and extracted with Google Document AI. A reviewer then checks every value against its box on the PDF before the data goes to BigQuery. See [README.md](README.md).
 
+It's one app in one repository. A single Docker image runs FastAPI, which serves the API under `/api` and the built UI at every other path. It's deployed as one Cloud Run service.
+
 | Path | What's there |
 |---|---|
-| `frontend/` | Review UI: React + TypeScript + Vite + Tailwind. Runs on mock data by default |
-| `backend/` | FastAPI + Document AI pipeline. It's on the `doc-ai-backend` branch until merged |
+| `frontend/` | Review UI: React + TypeScript + Vite + Tailwind |
+| `backend/` | FastAPI + the Document AI pipeline. Each GCP service has an offline stand-in (`GCP_MODE=fake`) |
+| `infra/` | One-time GCP setup, Cloud Run deploy, BigQuery schema |
 | `docs/api-contract.md` | The API between UI and backend: the source of truth |
+| `Dockerfile`, `Makefile` | The one image, and the everyday commands |
 | `scripts/` | Tools that build the demo PDF and its mock data |
 
-Commands for the frontend (run them in `frontend/`):
+Commands (run them from the repo root; `make` lists them all):
 
 ```bash
-npm install
-npm run dev     # http://localhost:5173, mock data
-npm run build   # type-check + production build
-npm run lint
-npm test
+make install    # once: UI packages + Python venv in backend/.venv
+make dev        # UI http://localhost:5173 + API http://localhost:8080, offline
+make dev-ui     # only the UI, on mock data
+make test       # every check: API tests + lint, UI lint + tests + build
+make docker-run # the production image on http://localhost:8080
 ```
+
+`make deploy` changes Google Cloud, so always ask first (see "Always ask first").
 
 Rules:
 
 - **This repository is public.** Never commit real customer or bank documents, keys or `.env` files. The only PDF here is synthetic.
-- If you change the API, change `docs/api-contract.md`, `frontend/src/api/types.ts` and the backend models in the same pull request.
+- If you change the API, change `docs/api-contract.md`, `frontend/src/api/types.ts` and `backend/app/models/schemas.py` in the same pull request.
 - A value below **85%** confidence needs a person to check it. Don't change that rule without asking.
-- Work on a branch (`feature/…`, `fix/…`, `docs/…`) and open a pull request to `main`.
+- Work on a branch (`feature/…`, `fix/…`, `docs/…`) and open a pull request to `main`. Run `make test` before you ask for a commit.
