@@ -47,7 +47,7 @@ export function DocumentsPage() {
   const visible = searched.filter((d) => matchesFilter(d.status, filter))
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+    <div className="mx-auto max-w-6xl px-4 py-8 motion-safe:animate-enter sm:px-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="text-xl font-semibold">Documents</h1>
@@ -115,7 +115,7 @@ export function DocumentsPage() {
             <thead className="border-b border-slate-200 bg-slate-50 text-xs font-medium text-slate-500">
               <tr>
                 <th className="px-4 py-2.5 font-medium">File</th>
-                <th className="hidden px-4 py-2.5 font-medium lg:table-cell">Document types</th>
+                <th className="hidden px-4 py-2.5 font-medium lg:table-cell xl:min-w-64">Document types</th>
                 <th className="hidden px-4 py-2.5 font-medium sm:table-cell">Pages</th>
                 <th className="hidden px-4 py-2.5 font-medium md:table-cell">Confidence</th>
                 <th className="px-4 py-2.5 font-medium">Status</th>
@@ -128,11 +128,13 @@ export function DocumentsPage() {
                 <tr
                   key={doc.id}
                   onClick={() => navigate(`/documents/${doc.id}`)}
-                  className="cursor-pointer transition-colors hover:bg-slate-50"
+                  className="group cursor-pointer transition-colors hover:bg-slate-50"
                 >
                   <td className="w-full max-w-0 px-4 py-3">
                     <div className="flex items-center gap-2.5">
-                      <FileText aria-hidden className="size-5 shrink-0 text-slate-400" />
+                      <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-500 ring-1 ring-slate-200/70 ring-inset">
+                        <FileText aria-hidden className="size-4.5" />
+                      </span>
                       <div className="min-w-0">
                         <div className="flex items-center gap-1.5">
                         <Link
@@ -158,7 +160,10 @@ export function DocumentsPage() {
                     <div className="flex flex-wrap gap-1">
                       {doc.documentTypes.length === 0 && <span className="text-slate-400">—</span>}
                       {doc.documentTypes.map((type, i) => (
-                        <span key={`${type}-${i}`} className="rounded bg-slate-100 px-1.5 py-0.5 text-xs text-slate-700">
+                        <span
+                          key={`${type}-${i}`}
+                          className="rounded-md bg-slate-50 px-1.5 py-0.5 text-xs whitespace-nowrap text-slate-700 ring-1 ring-slate-200 ring-inset"
+                        >
                           {type}
                         </span>
                       ))}
@@ -174,8 +179,8 @@ export function DocumentsPage() {
                   <td className="hidden px-4 py-3 whitespace-nowrap text-slate-600 md:table-cell" title={formatDateTime(doc.uploadedAt)}>
                     {formatRelativeTime(doc.uploadedAt)}
                   </td>
-                  <td className="px-2 text-slate-300">
-                    <ChevronRight aria-hidden className="size-4" />
+                  <td className="px-2 text-slate-300 transition-colors group-hover:text-indigo-500">
+                    <ChevronRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5" />
                   </td>
                 </tr>
               ))}
