@@ -36,8 +36,8 @@ flowchart LR
 | [`Dockerfile`](Dockerfile) | One image for the whole app: builds the UI, then runs FastAPI with it |
 | [`Makefile`](Makefile) | Everyday commands: `make dev`, `make test`, `make docker-run`, `make deploy` |
 | [`docs/api-contract.md`](docs/api-contract.md) | Endpoints and JSON shapes the backend must provide |
-| [`scripts/generate_mock_data.py`](scripts/generate_mock_data.py) | Builds the demo data (with real bounding boxes) from the sample PDF |
-| [`scripts/demo/`](scripts/demo/) | HTML recreation of the synthetic bundle `TRN-CAP-0001`, plus the script that prints it to PDF and regenerates the demo data |
+| [`docs/issues/backend/`](docs/issues/backend/) | The backend GitHub issues (#16–#28) as markdown files, for reference |
+| [`scripts/demo/`](scripts/demo/) | Demo data tools: the HTML recreation of the synthetic bundle `TRN-CAP-0001`, the script that prints it to PDF, and `generate_mock_data.py`, which writes the demo data with real bounding boxes |
 
 ## Run the app
 
@@ -91,13 +91,13 @@ npm test           # unit tests (vitest)
 ### Regenerating the demo data
 
 ```bash
-pip install -r scripts/requirements.txt
+pip install -r scripts/demo/requirements.txt
 scripts/demo/build_demo_pdf.sh --preview /tmp/boxes
 ```
 
 This prints [`scripts/demo/trn-cap-0001.html`](scripts/demo/trn-cap-0001.html) to `frontend/public/samples/TRN-CAP-0001.pdf` with headless Chrome. It then finds every value in the PDF's text layer and writes its real position to `frontend/src/api/mock/fixtures/trn-cap-0001.json`. With `--preview`, it also saves page images with the boxes drawn, so you can check them. On Linux, point it at Chrome with `CHROME=google-chrome`.
 
-If you have the original `TRN-CAP-0001.pdf`, you can use it instead: `python3 scripts/generate_mock_data.py path/to/TRN-CAP-0001.pdf --preview /tmp/boxes`.
+If you have the original `TRN-CAP-0001.pdf`, you can use it instead: `python3 scripts/demo/generate_mock_data.py path/to/TRN-CAP-0001.pdf --preview /tmp/boxes`.
 
 ## Project tracking
 

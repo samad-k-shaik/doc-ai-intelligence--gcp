@@ -39,7 +39,7 @@ flowchart LR
 | `app/services/tasks.py` | Background work: inline or Cloud Tasks |
 | [`../infra/`](../infra/) | At the repo root: GCP setup script, Cloud Run deploy, BigQuery schema, bucket CORS |
 | `tests/` | pytest, runs fully offline |
-| [`issues/`](issues/) | The backend GitHub issues (#16–#28) as markdown files |
+| [`../docs/issues/backend/`](../docs/issues/backend/) | At the repo root: the backend GitHub issues (#16–#28) as markdown files |
 
 Every GCP dependency has a fake, so the whole pipeline runs locally with no GCP account (`GCP_MODE=fake`). In fake mode `GET /api/documents/{id}/pdf-url` returns `/fake-gcs/...`, which this backend serves itself.
 
@@ -93,4 +93,4 @@ Run these from the repo root.
 
 ## Open points
 
-See [#10](https://github.com/samad-k-shaik/doc-ai-intelligence--gcp/issues/10): page splitting vs the Document AI splitter, the list of document types, what "5×3 = 15" folders means, and whether the 85% threshold is per field or per document. Authentication (IAP) is [#11](https://github.com/samad-k-shaik/doc-ai-intelligence--gcp/issues/11). All backend work: [`issues/`](issues/) and milestone **MVP: Backend pipeline**.
+See [#10](https://github.com/samad-k-shaik/doc-ai-intelligence--gcp/issues/10): page splitting vs the Document AI splitter, the list of document types, what "5×3 = 15" folders means, and whether the 85% threshold is per field or per document. Authentication (IAP) is [#11](https://github.com/samad-k-shaik/doc-ai-intelligence--gcp/issues/11). All backend work: [`docs/issues/backend/`](../docs/issues/backend/) and milestone **MVP: Backend pipeline**.

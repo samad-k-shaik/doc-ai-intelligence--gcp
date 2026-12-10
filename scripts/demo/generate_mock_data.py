@@ -11,8 +11,8 @@ Confidence scores are MOCK values (deterministic, 0.88-0.99), except two that ar
 set below 85% on purpose so the "Needs review" flow can be tested.
 
 Usage:
-    pip install -r scripts/requirements.txt
-    python3 scripts/generate_mock_data.py path/to/TRN-CAP-0001.pdf [--preview out_dir]
+    pip install -r scripts/demo/requirements.txt
+    python3 scripts/demo/generate_mock_data.py path/to/TRN-CAP-0001.pdf [--preview out_dir]
 """
 
 from __future__ import annotations
@@ -28,7 +28,7 @@ from pathlib import Path
 
 import pdfplumber
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]  # scripts/demo/ -> repo root
 OUT_JSON = ROOT / "frontend/src/api/mock/fixtures/trn-cap-0001.json"
 OUT_PDF = ROOT / "frontend/public/samples/TRN-CAP-0001.pdf"
 
