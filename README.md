@@ -69,7 +69,8 @@ doc-ai-intelligence--gcp/
 ├── scripts/      Developer tools: rebuild the demo PDF and its data
 ├── docs/         How it works, the API contract, issue notes
 ├── Dockerfile    One image for the whole app: UI + API
-└── Makefile      Every command: make dev, make test, make deploy, …
+├── Makefile      Every command: make dev, make test, make deploy, …
+└── AGENTS.md     How AI agents (Claude, Codex, …) must work here and guide learners
 ```
 
 Each folder has a README that explains what's in it and how to use it:
