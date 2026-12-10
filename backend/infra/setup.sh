@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+# One-time GCP setup for the backend. Review every line before running.
+# Usage: PROJECT_ID=my-project REGION=asia-south1 ./infra/setup.sh
+set -euo pipefail
+
+: "${PROJECT_ID:?set PROJECT_ID}"
+REGION="${REGION:-asia-south1}"
+BUCKET="${BUCKET:-${PROJECT_ID}-doc-ai}"
+REVAL_BUCKET="${REVAL_BUCKET:-${PROJECT_ID}-doc-ai-revalidation}"
+SA_NAME="doc-ai-backend"
+SA="${SA_NAME}@${PROJECT_ID}.iam.gserviceaccount.com"
+
+gcloud config set project "$PROJECT_ID"
+
+gcloud services enable run.googleapis.com documentai.googleapis.com storage.googleapis.com \
+  bigquery.googleapis.com firestore.googleapis.com cloudtasks.googleapis.com \
+  artifactregistry.googleapis.com cloudbuild.googleapis.com iamcredentials.googleapis.com
+
+# Buckets
+gcloud storage buckets create "gs://${BUCKET}" --location="$REGION" --uniform-bucket-level-access
+gcloud storage buckets create "gs://${REVAL_BUCKET}" --location="$REGION" --uniform-bucket-level-access
+gcloud storage buckets update "gs://${BUCKET}" --cors-file=infra/cors.json
+
+# BigQuery
+bq --location="$REGION" mk --dataset "${PROJECT_ID}:doc_ai" || true
+bq mk --table "${PROJECT_ID}:doc_ai.extracted_fields" infra/bigquery_schema.json || true
+
+# Firestore (native mode)
+gcloud firestore databases create --location="$REGION" || true
+
+# Cloud Tasks queue
+gcloud tasks queues create doc-pipeline --location="$REGION" || true
+
+# Runtime service account
+gcloud iam service-accounts create "$SA_NAME" --display-name="Doc AI backend" || true
+for role in roles/documentai.apiUser roles/storage.objectAdmin roles/bigquery.dataEditor \
+            roles/bigquery.jobUser roles/datastore.user roles/cloudtasks.enqueuer roles/run.invoker; do
+  gcloud projects add-iam-policy-binding "$PROJECT_ID" --member="serviceAccount:${SA}" --role="$role" >/dev/null
+done
+# Needed to sign GCS URLs without a key file, and to mint Cloud Tasks OIDC tokens as itself
+gcloud iam service-accounts add-iam-policy-binding "$SA" \
+  --member="serviceAccount:${SA}" --role=roles/iam.serviceAccountTokenCreator
+gcloud iam service-accounts add-iam-policy-binding "$SA" \
+  --member="serviceAccount:${SA}" --role=roles/iam.serviceAccountUser
+
+echo "Done. Create the Document AI classifier and extractor processors in the console, then deploy with infra/deploy.sh"
