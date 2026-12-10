@@ -1,13 +1,15 @@
 #!/usr/bin/env bash
-# Build from source and deploy to Cloud Run. Run from the project root folder.
-# Usage: PROJECT_ID=my-project REGION=asia-south1 ./infra/deploy.sh
+# Build the one image (UI + API, root Dockerfile) with Cloud Build and deploy it to Cloud Run.
+# Run from the repository root:   PROJECT_ID=my-project ./infra/deploy.sh   (or: make deploy PROJECT_ID=...)
 set -euo pipefail
 
 : "${PROJECT_ID:?set PROJECT_ID}"
 REGION="${REGION:-asia-south1}"
-SERVICE="${SERVICE:-doc-ai-backend}"
+SERVICE="${SERVICE:-doc-ai}"
 SA="doc-ai-backend@${PROJECT_ID}.iam.gserviceaccount.com"
 
+# --no-allow-unauthenticated: only signed-in callers get in. People will reach the UI through
+# Identity-Aware Proxy (#11); until then, open it with `gcloud run services proxy`.
 gcloud run deploy "$SERVICE" \
   --project="$PROJECT_ID" \
   --region="$REGION" \

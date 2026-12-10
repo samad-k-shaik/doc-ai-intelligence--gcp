@@ -31,22 +31,46 @@ flowchart LR
 | Path | What's there |
 |---|---|
 | [`frontend/`](frontend/) | Review UI: React + TypeScript + Vite + Tailwind, with react-pdf for the viewer |
+| [`backend/`](backend/) | FastAPI + Document AI pipeline. Serves the API under `/api` and the built UI |
+| [`infra/`](infra/) | One-time GCP setup, Cloud Run deploy, BigQuery schema, bucket CORS |
+| [`Dockerfile`](Dockerfile) | One image for the whole app: builds the UI, then runs FastAPI with it |
+| [`Makefile`](Makefile) | Everyday commands: `make dev`, `make test`, `make docker-run`, `make deploy` |
 | [`docs/api-contract.md`](docs/api-contract.md) | Endpoints and JSON shapes the backend must provide |
 | [`scripts/generate_mock_data.py`](scripts/generate_mock_data.py) | Builds the demo data (with real bounding boxes) from the sample PDF |
 | [`scripts/demo/`](scripts/demo/) | HTML recreation of the synthetic bundle `TRN-CAP-0001`, plus the script that prints it to PDF and regenerates the demo data |
-| `backend/` | *Not started yet.* FastAPI + Document AI pipeline |
 
-## Run the UI
+## Run the app
 
-Requires Node.js 22+.
+Requires Node.js 22+ and Python 3.12+.
 
 ```bash
-cd frontend
-npm install
-npm run dev        # http://localhost:5173
+make install       # once: npm packages, and a Python venv in backend/.venv
+make dev           # UI on http://localhost:5173, API on http://localhost:8080
 ```
 
-By default the UI runs on **mock data**, so no backend is needed. The mock backend starts empty and resets when you reload the page.
+`make dev` runs the real API with its offline stand-ins for Google Cloud (`GCP_MODE=fake`), so you don't need a GCP account. Run `make` on its own to list every command:
+
+| Command | What it does |
+|---|---|
+| `make dev-ui` | Only the UI, on mock data (no Python needed) |
+| `make test` | Every check: API tests and lint, UI lint, tests and production build |
+| `make docker-run` | Builds the production image and runs it on http://localhost:8080 |
+| `make deploy PROJECT_ID=…` | Deploys to Cloud Run. One-time GCP setup: [`backend/README.md`](backend/README.md) |
+
+### How it's deployed
+
+```
+Browser ──► Cloud Run service "doc-ai"  (one Docker image)
+              ├─ /api/...                  FastAPI: the API in docs/api-contract.md
+              ├─ /internal/tasks/process   called by Cloud Tasks to run the pipeline in the background
+              └─ everything else           the built review UI
+```
+
+The UI and the API share one address, so there's no CORS to configure, and they're always deployed together from the same commit.
+
+## The UI on its own
+
+`make dev-ui` (or `cd frontend && npm run dev`) runs the UI on **mock data**, so no backend is needed. The mock backend starts empty and resets when you reload the page.
 
 **Demo tab:** open **Demo** and click **Run demo** to watch a synthetic 3-page trade bundle (`TRN-CAP-0001.pdf`: tax invoice, packing list, house air waybill) go through the pipeline in real time. Then open it in the review screen, where 164 values have bounding boxes and 2 are set below 85% on purpose.
 - Demo data is saved in your browser until you click **Delete demo data**.
@@ -54,12 +78,7 @@ By default the UI runs on **mock data**, so no backend is needed. The mock backe
 
 **JSON view:** in the review screen, switch the right-hand panel from **Fields** to **JSON** to see the data extracted from each document (tax invoice, packing list, air waybill) or from the whole file. Your corrections are included. Tick **Confidence & boxes** to add each value's score, page and position. You can **Copy** it or **Download** it as `.json`.
 
-To use a real backend, copy `frontend/.env.example` to `frontend/.env.local` and set:
-
-```bash
-VITE_USE_MOCK=false
-VITE_API_BASE_URL=https://<your-fastapi-service>
-```
+To use the API instead of mock data, run `make dev`. Or set `VITE_USE_MOCK=false` in `frontend/.env.local` (see [`frontend/.env.example`](frontend/.env.example)) and start the API on port 8080: Vite forwards `/api` to it.
 
 Other commands (run them in `frontend/`):
 

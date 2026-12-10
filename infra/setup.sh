@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # One-time GCP setup for the backend. Review every line before running.
-# Usage: PROJECT_ID=my-project REGION=asia-south1 ./infra/setup.sh
+# Run from the repository root: PROJECT_ID=my-project REGION=asia-south1 ./infra/setup.sh
 set -euo pipefail
 
 : "${PROJECT_ID:?set PROJECT_ID}"
@@ -43,4 +43,4 @@ gcloud iam service-accounts add-iam-policy-binding "$SA" \
 gcloud iam service-accounts add-iam-policy-binding "$SA" \
   --member="serviceAccount:${SA}" --role=roles/iam.serviceAccountUser
 
-echo "Done. Create the Document AI classifier and extractor processors in the console, then deploy with infra/deploy.sh"
+echo "Done. Create the Document AI classifier and extractor processors in the console, then deploy with ./infra/deploy.sh"

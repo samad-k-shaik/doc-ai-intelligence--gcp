@@ -2,7 +2,7 @@
 
 **Status:** draft v0.1. The backend team should review it. Tracked in [#2](https://github.com/samad-k-shaik/doc-ai-intelligence--gcp/issues/2); open design questions are in [#10](https://github.com/samad-k-shaik/doc-ai-intelligence--gcp/issues/10).
 
-The frontend is built against this contract with mock data (`VITE_USE_MOCK=true`). Once the backend implements it, switching is a config change: `VITE_USE_MOCK=false` and `VITE_API_BASE_URL=<url>`.
+The frontend is built against this contract with mock data (`VITE_USE_MOCK=true`). Once the backend implements it, switching is a config change: `VITE_USE_MOCK=false`. The UI then calls the API at `/api` on its own address.
 
 TypeScript source of truth: [`frontend/src/api/types.ts`](../frontend/src/api/types.ts).
 
@@ -12,10 +12,11 @@ TypeScript source of truth: [`frontend/src/api/types.ts`](../frontend/src/api/ty
 
 | Topic | Rule |
 |---|---|
+| Base path | Every endpoint is under `/api`, e.g. `GET /api/documents`. One service serves the UI and the API at the same address. |
 | Format | JSON with `camelCase` keys. Timestamps are ISO 8601 in UTC. |
 | Errors | A non-2xx status with `{"detail": "Human readable message"}` (the FastAPI default). The UI shows `detail` to the user. |
-| CORS | The API must allow the UI's origin (and `http://localhost:5173` for local development). |
-| Long work | Never inside a request. `POST /documents` returns right away and the pipeline runs in the background (Pub/Sub or Cloud Tasks). The UI checks the status every 1.5 s while a document is processing. |
+| CORS | Not needed: the UI and the API share one address. The API still allows `http://localhost:5173`, for running the UI's dev server against an API elsewhere. |
+| Long work | Never inside a request. `POST /api/documents` returns right away and the pipeline runs in the background (Pub/Sub or Cloud Tasks). The UI checks the status every 1.5 s while a document is processing. |
 | Confidence | A number from 0 to 1. The UI treats **< 0.85** as "needs review". |
 | Pages | 1-based and relative to the **original uploaded PDF**, never to the split per-page file. |
 | Boxes | Normalized 0–1 with the origin at the **top-left** of the page. This is the same coordinate system as Document AI `normalizedVertices`. |
@@ -57,22 +58,22 @@ stateDiagram-v2
 
 ## Endpoints
 
-### `POST /documents`: upload
+### `POST /api/documents`: upload
 
 `multipart/form-data` with one field, `file` (PDF, max 20 MB). The UI sends one request per file.
 
 **201** → `DocumentSummary` with `status: "uploaded"`.
 **413** if the file is too large; **415** if it isn't a PDF.
 
-### `GET /documents`: list
+### `GET /api/documents`: list
 
 Optional query `?status=needs_review`. Returns `DocumentSummary[]`, newest first.
 
-### `GET /documents/{id}`: detail
+### `GET /api/documents/{id}`: detail
 
 Returns `DocumentDetail`: the summary plus everything the review screen shows.
 
-### `GET /documents/{id}/pdf-url`: original PDF
+### `GET /api/documents/{id}/pdf-url`: original PDF
 
 ```json
 { "url": "https://storage.googleapis.com/…&X-Goog-Signature=…", "expiresAt": "2026-12-09T10:15:00Z" }
@@ -80,7 +81,7 @@ Returns `DocumentDetail`: the summary plus everything the review screen shows.
 
 A V4 signed URL for **GET** only, valid for about 15 minutes. The UI caches it for 10 minutes.
 
-### `PATCH /documents/{id}/fields/{fieldId}`: correct a value
+### `PATCH /api/documents/{id}/fields/{fieldId}`: correct a value
 
 ```json
 { "value": "4,36,385.07" }
@@ -92,13 +93,13 @@ A V4 signed URL for **GET** only, valid for about 15 minutes. The UI caches it f
 - **409** if the document is processing or already approved.
 - `fieldId` can be a key-value field or a table cell; both share one id space.
 
-### `POST /documents/{id}/reclassify`: revalidation classifier
+### `POST /api/documents/{id}/reclassify`: revalidation classifier
 
-### `POST /documents/{id}/reextract`: revalidation extractor
+### `POST /api/documents/{id}/reextract`: revalidation extractor
 
 Both start a background run and return a `DocumentSummary` with the new status (`classifying` or `extracting`). The new results **replace** the current values, including corrections. The UI warns the user about this. **409** if the document is processing or approved.
 
-### `POST /documents/{id}/approve`: approve and send to BigQuery
+### `POST /api/documents/{id}/approve`: approve and send to BigQuery
 
 Sets `status: "completed"` and `approvedAt`, and writes the final values (including corrections) to BigQuery. After this the document is read-only. Returns a `DocumentSummary`.
 
@@ -251,7 +252,7 @@ PDF.js fetches the signed URL from the browser, so the bucket needs CORS:
 ```json
 [
   {
-    "origin": ["https://<ui-domain>", "http://localhost:5173"],
+    "origin": ["https://<cloud-run-service-url>", "http://localhost:5173"],
     "method": ["GET"],
     "responseHeader": ["Content-Type", "Content-Length", "Content-Range", "Accept-Ranges"],
     "maxAgeSeconds": 3600
@@ -259,4 +260,4 @@ PDF.js fetches the signed URL from the browser, so the bucket needs CORS:
 ]
 ```
 
-Apply it with `gcloud storage buckets update gs://<bucket> --cors-file=cors.json`.
+The origin is the app's own address (the Cloud Run service URL). `infra/setup.sh` applies [`infra/cors.json`](../infra/cors.json).

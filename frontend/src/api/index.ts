@@ -4,7 +4,8 @@ import { createMockClient } from './mock/mockClient'
 
 export const isMockMode = import.meta.env.VITE_USE_MOCK !== 'false'
 
-const base = isMockMode ? createMockClient() : createHttpClient(import.meta.env.VITE_API_BASE_URL ?? '')
+// The API shares the UI's address under /api unless VITE_API_BASE_URL says otherwise.
+const base = isMockMode ? createMockClient() : createHttpClient(import.meta.env.VITE_API_BASE_URL || '/api')
 
 /** The backend (real or mock), plus demo seed data that stays in this browser. */
 export const api = withDemo(base)
