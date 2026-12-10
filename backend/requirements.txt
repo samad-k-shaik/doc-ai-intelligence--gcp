@@ -1,0 +1,9 @@
+fastapi[standard]>=0.115
+pydantic>=2.8
+pydantic-settings>=2.4
+pypdf>=5.0
+google-cloud-documentai>=2.30
+google-cloud-storage>=2.18
+google-cloud-bigquery>=3.25
+google-cloud-firestore>=2.18
+google-cloud-tasks>=2.16

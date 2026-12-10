@@ -1,0 +1,20 @@
+[
+  {"name": "document_id", "type": "STRING", "mode": "REQUIRED"},
+  {"name": "file_name", "type": "STRING", "mode": "NULLABLE"},
+  {"name": "sub_document_id", "type": "STRING", "mode": "REQUIRED"},
+  {"name": "document_type", "type": "STRING", "mode": "NULLABLE"},
+  {"name": "field_id", "type": "STRING", "mode": "REQUIRED"},
+  {"name": "field_key", "type": "STRING", "mode": "NULLABLE"},
+  {"name": "value", "type": "STRING", "mode": "NULLABLE"},
+  {"name": "normalized_value", "type": "STRING", "mode": "NULLABLE"},
+  {"name": "confidence", "type": "FLOAT", "mode": "NULLABLE"},
+  {"name": "page", "type": "INTEGER", "mode": "NULLABLE"},
+  {"name": "box_x", "type": "FLOAT", "mode": "NULLABLE"},
+  {"name": "box_y", "type": "FLOAT", "mode": "NULLABLE"},
+  {"name": "box_width", "type": "FLOAT", "mode": "NULLABLE"},
+  {"name": "box_height", "type": "FLOAT", "mode": "NULLABLE"},
+  {"name": "corrected", "type": "BOOLEAN", "mode": "NULLABLE"},
+  {"name": "original_value", "type": "STRING", "mode": "NULLABLE"},
+  {"name": "approved_by", "type": "STRING", "mode": "NULLABLE"},
+  {"name": "loaded_at", "type": "TIMESTAMP", "mode": "REQUIRED"}
+]
