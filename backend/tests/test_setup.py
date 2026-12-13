@@ -120,3 +120,15 @@ def test_reclassify_and_reextract_return_new_status(client, sample_pdf):
     assert res.status_code == 200 and res.json()["status"] == "classifying"
     res = client.post(f"/api/documents/{doc_id}/reextract")
     assert res.status_code == 200 and res.json()["status"] == "extracting"
+
+
+def test_setup_script_grants_storage_on_buckets_only():
+    """Issue #38: the service account gets Storage Object Admin on our buckets, not the whole project."""
+    from pathlib import Path
+
+    script = (Path(__file__).resolve().parents[2] / "infra" / "setup.sh").read_text()
+    project_roles = script.split("gcloud projects add-iam-policy-binding")[0].rsplit("for role in", 1)[1]
+    assert "roles/storage.objectAdmin" not in project_roles
+    assert "gcloud storage buckets add-iam-policy-binding" in script
+    for bucket in ('"$BUCKET"', '"$REVAL_BUCKET"'):
+        assert bucket in script.split("gcloud storage buckets add-iam-policy-binding")[0].rsplit("for b in", 1)[1]

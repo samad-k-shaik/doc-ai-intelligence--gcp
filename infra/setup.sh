@@ -36,10 +36,19 @@ gcloud tasks queues create doc-pipeline --location="$REGION" || true
 
 # Runtime service account
 gcloud iam service-accounts create "$SA_NAME" --display-name="Doc AI backend" || true
-for role in roles/documentai.apiUser roles/storage.objectAdmin roles/bigquery.dataEditor \
+for role in roles/documentai.apiUser roles/bigquery.dataEditor \
             roles/bigquery.jobUser roles/datastore.user roles/cloudtasks.enqueuer roles/run.invoker; do
   gcloud projects add-iam-policy-binding "$PROJECT_ID" --member="serviceAccount:${SA}" --role="$role" >/dev/null
 done
+# Storage access on our own buckets only, not on every bucket in the project
+for b in "$BUCKET" "$REVAL_BUCKET"; do
+  gcloud storage buckets add-iam-policy-binding "gs://${b}" \
+    --member="serviceAccount:${SA}" --role=roles/storage.objectAdmin >/dev/null
+done
+# Let the person running this script sign in as the service account locally:
+#   gcloud auth application-default login --impersonate-service-account="$SA"
+gcloud iam service-accounts add-iam-policy-binding "$SA" \
+  --member="user:$(gcloud config get-value account)" --role=roles/iam.serviceAccountTokenCreator
 # Needed to sign GCS URLs without a key file, and to mint Cloud Tasks OIDC tokens as itself
 gcloud iam service-accounts add-iam-policy-binding "$SA" \
   --member="serviceAccount:${SA}" --role=roles/iam.serviceAccountTokenCreator
