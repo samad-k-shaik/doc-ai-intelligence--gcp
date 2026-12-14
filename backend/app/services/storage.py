@@ -67,7 +67,8 @@ class GcsStorage:
         import google.auth
         from google.auth.transport import requests as gauth_requests
 
-        credentials, _ = google.auth.default()
+        # An impersonated local login (gcloud ... --impersonate-service-account) needs a scope; Cloud Run ignores it.
+        credentials, _ = google.auth.default(scopes=["https://www.googleapis.com/auth/cloud-platform"])
         credentials.refresh(gauth_requests.Request())
         expires = datetime.now(UTC) + timedelta(minutes=minutes)
         url = (
